@@ -26,11 +26,22 @@ html{background:var(--bg2);scroll-behavior:smooth}
 body{margin:0;background:var(--bg2);color:var(--ink);font:17px/1.75 "Cairo",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+/* top language bar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(7,22,41,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--ink);white-space:nowrap}
+.brand i{width:28px;height:28px;border-radius:50%;background:var(--gold);display:grid;place-items:center;flex:none}
+.brand i::after{content:"";border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #0a1a30;margin-inline-start:3px}
+[dir=rtl] .brand i::after{transform:scaleX(-1);margin-inline-start:0;margin-inline-end:3px}
+.langs{display:flex;gap:6px;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.lang{min-height:40px;padding:6px 14px;border-radius:10px;border:0;background:transparent;color:var(--ink);font:700 15px "Cairo",sans-serif;cursor:pointer;white-space:nowrap}
+.lang[aria-selected=true]{background:var(--gold);color:#0a1a30}
+@media(max-width:520px){.brand span{display:none}.topbar .wrap{justify-content:center}.langs{width:100%}.lang{flex:1}}
 /* hero */
-.hero{position:relative;min-height:min(92vh,760px);display:flex;align-items:flex-end;isolation:isolate}
+.hero{position:relative;min-height:min(84vh,700px);display:flex;align-items:flex-end;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;background:url(hero.jpg) center/cover no-repeat;z-index:-2}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,22,41,.35) 0%,rgba(7,22,41,.55) 40%,rgba(7,22,41,.96) 88%,var(--bg2) 100%)}
-.hero .wrap{width:100%;padding-top:96px;padding-bottom:clamp(36px,6vw,70px)}
+.hero .wrap{width:100%;padding-top:72px;padding-bottom:clamp(36px,6vw,70px)}
 .eyebrow{display:inline-block;margin:0 0 14px;padding:6px 14px;border-radius:999px;background:rgba(201,162,39,.16);border:1px solid rgba(227,197,101,.55);color:var(--gold2);font-weight:700;font-size:15px}
 h1{margin:0;font-size:clamp(34px,6.4vw,64px);line-height:1.18;font-weight:800;max-width:15ch;text-wrap:balance}
 h1 span{color:var(--gold2)}
@@ -38,17 +49,12 @@ h1 span{color:var(--gold2)}
 .topic{margin:6px 0 0;color:var(--muted);font-weight:600;letter-spacing:.01em}
 .topic[hidden]{display:none}
 .credit{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 20px;border-radius:999px;background:var(--gold);color:#0a1a30;font-weight:800;font-size:17px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:14px;font:700 17px "Cairo",sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--gold2);background:transparent;color:var(--ink)}
-.btn.primary{background:var(--ink);color:#0a1a30;border-color:var(--ink)}
 .btn svg{width:20px;height:20px;flex:none}
 /* player */
 section{padding:clamp(34px,5vw,64px) 0}
 h2{margin:0 0 6px;font-size:clamp(26px,3.6vw,36px);line-height:1.25;font-weight:800}
 .lead{margin:0 0 22px;color:var(--muted);max-width:62ch}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.tab{min-height:46px;padding:8px 20px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 16px "Cairo",sans-serif;cursor:pointer}
-.tab[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#0a1a30}
 .stage{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 @media(min-width:980px){.stage{grid-template-columns:minmax(0,1fr) 330px}}
 .frame{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
@@ -80,6 +86,16 @@ footer p{margin:0}
 </style>
 </head>
 <body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand"><i aria-hidden="true"></i><span data-k="brand">مبادرات التمويل العقاري</span></div>
+    <div class="langs" role="tablist" id="tabs" aria-label="لغة الصفحة">
+      <button class="lang" role="tab" id="tab-ar" data-lang="ar" aria-selected="true" lang="ar">العربية</button>
+      <button class="lang" role="tab" id="tab-en" data-lang="en" aria-selected="false" lang="en">English</button>
+      <button class="lang" role="tab" id="tab-it" data-lang="it" aria-selected="false" lang="it">Italiano</button>
+    </div>
+  </div>
+</div>
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow" data-k="eyebrow">عرض تعريفي بالعربية والإنجليزية والإيطالية</p>
@@ -87,10 +103,6 @@ footer p{margin:0}
     <p class="tag" data-k="tag">منظومة متكاملة للتملك والاستقرار السكني والتمويل المستدام</p>
     <p class="topic" id="topic" dir="ltr" lang="en">Egypt mortgage initiatives</p>
     <div class="credit" data-k="credit">تم الإعداد بواسطة محمود الجارحي</div>
-    <div class="cta">
-      <a class="btn primary" href="#watch" id="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-k="watchBtn">شاهد العرض</span></a>
-      <a class="btn" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.5-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-k="waBtn">شارك على واتساب</span></a>
-    </div>
   </div>
 </header>
 
@@ -99,11 +111,6 @@ footer p{margin:0}
     <div class="wrap">
       <h2 data-k="watchH">شاهد العرض بلغتك</h2>
       <p class="lead" data-k="watchLead">نفس المحتوى في ثلاث نسخ. اختار اللغة، أو انتقل مباشرة لأي جزء من قائمة الفصول.</p>
-      <div class="tabs" role="tablist" id="tabs" aria-label="لغة الفيديو">
-        <button class="tab" role="tab" id="tab-ar" data-lang="ar" aria-selected="true" lang="ar">العربية</button>
-        <button class="tab" role="tab" id="tab-en" data-lang="en" aria-selected="false" lang="en">English</button>
-        <button class="tab" role="tab" id="tab-it" data-lang="it" aria-selected="false" lang="it">Italiano</button>
-      </div>
       <div class="stage">
         <div>
           <div class="frame"><video id="v" controls playsinline preload="metadata" poster="poster_ar.jpg" src="mortgage_ar.mp4"></video></div>
@@ -144,8 +151,8 @@ footer p{margin:0}
       h1: 'مبادرات البنك المركزي المصري <span>للتمويل العقاري</span>',
       tag: 'منظومة متكاملة للتملك والاستقرار السكني والتمويل المستدام',
       credit: 'تم الإعداد بواسطة محمود الجارحي', watchBtn: 'شاهد العرض', waBtn: 'شارك على واتساب',
-      watchH: 'شاهد العرض بلغتك', watchLead: 'نفس المحتوى في ثلاث نسخ. اختار اللغة، أو انتقل مباشرة لأي جزء من قائمة الفصول.',
-      tabs: 'لغة الفيديو', chapters: 'فصول الفيديو', label: 'الفيديو العربي', unit: 'دقيقة',
+      brand: 'مبادرات التمويل العقاري', watchH: 'شاهد العرض', watchLead: 'اختار أي فصل من القائمة وانتقل له على طول. وتقدر تغيّر اللغة من أعلى الصفحة.',
+      tabs: 'لغة الصفحة', chapters: 'فصول الفيديو', label: 'الفيديو العربي', unit: 'دقيقة',
       figsH: 'المنظومة بالأرقام', figsLead: 'مؤشرات من العرض، وكل رقم معاه مصدره.',
       figs: [['منذ 2014', 'أكثر من 10 سنوات من الخبرة التشغيلية', 'المصدر: منشورات البنك المركزي المصري'],
              ['100 مليار جنيه', 'مبادرة يوليو 2021 بعائد <span dir="ltr">3%</span>', 'المصدر: البنك المركزي المصري'],
@@ -161,8 +168,8 @@ footer p{margin:0}
       h1: "The Central Bank of Egypt's <span>Mortgage Finance Initiatives</span>",
       tag: 'An integrated system for homeownership, housing stability and sustainable finance',
       credit: 'Prepared by Mahmoud Elgarhy', watchBtn: 'Watch the presentation', waBtn: 'Share on WhatsApp',
-      watchH: 'Watch in your language', watchLead: 'The same content in three versions. Pick a language, or jump straight to any part from the chapter list.',
-      tabs: 'Video language', chapters: 'Chapters', label: 'English video', unit: 'min',
+      brand: 'Egypt mortgage initiatives', watchH: 'Watch the presentation', watchLead: 'Jump straight to any part from the chapter list. You can change the language at the top of the page.',
+      tabs: 'Page language', chapters: 'Chapters', label: 'English video', unit: 'min',
       figsH: 'The system in numbers', figsLead: 'Indicators from the presentation, each with its source.',
       figs: [['Since 2014', 'More than 10 years of operating experience', 'Source: Central Bank of Egypt circulars'],
              ['EGP 100bn', 'July 2021 initiative at 3%', 'Source: Central Bank of Egypt'],
@@ -178,8 +185,8 @@ footer p{margin:0}
       h1: "Le iniziative della Banca Centrale d'Egitto <span>per il finanziamento ipotecario</span>",
       tag: 'Un sistema integrato per la proprietà della casa, la stabilità abitativa e il finanziamento sostenibile',
       credit: 'Preparato da Mahmoud Elgarhy', watchBtn: 'Guarda la presentazione', waBtn: 'Condividi su WhatsApp',
-      watchH: 'Guarda nella tua lingua', watchLead: "Lo stesso contenuto in tre versioni. Scegli la lingua o vai direttamente a qualsiasi parte dall'elenco dei capitoli.",
-      tabs: 'Lingua del video', chapters: 'Capitoli', label: 'Video italiano', unit: 'min',
+      brand: 'Finanziamento ipotecario in Egitto', watchH: 'Guarda la presentazione', watchLead: "Vai direttamente a qualsiasi parte dall'elenco dei capitoli. Puoi cambiare la lingua in cima alla pagina.",
+      tabs: 'Lingua della pagina', chapters: 'Capitoli', label: 'Video italiano', unit: 'min',
       figsH: 'Il sistema in cifre', figsLead: 'Indicatori tratti dalla presentazione, ciascuno con la sua fonte.',
       figs: [['Dal 2014', 'Oltre 10 anni di esperienza operativa', "Fonte: circolari della Banca Centrale d'Egitto"],
              ['EGP 100 mld', 'Iniziativa di luglio 2021 al 3%', "Fonte: Banca Centrale d'Egitto"],
@@ -235,7 +242,6 @@ footer p{margin:0}
     $('tabs').setAttribute('aria-label', t.tabs);
     $('vlabel').textContent = t.label;
     $('topic').hidden = cur !== 'ar';
-    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(t.wa + '\n' + URL0 + (cur === 'ar' ? '' : '#' + cur));
     $('toast').textContent = '';
     renderFigs();
   }
@@ -244,11 +250,11 @@ footer p{margin:0}
     const changeVideo = v.getAttribute('src') !== VID[l].src;
     cur = l;
     if (changeVideo) { v.pause(); v.poster = VID[l].poster; v.src = VID[l].src; v.load(); dur.textContent = ''; }
-    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.lang === l)));
+    document.querySelectorAll('.lang').forEach(t => t.setAttribute('aria-selected', String(t.dataset.lang === l)));
     applyText(); renderChaps(); showDur();
     if (!fromLoad) { try { history.replaceState(null, '', l === 'ar' ? location.pathname : '#' + l); } catch (e) {} }
   }
-  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setLang(t.dataset.lang)));
+  document.querySelectorAll('.lang').forEach(t => t.addEventListener('click', () => setLang(t.dataset.lang)));
   v.addEventListener('loadedmetadata', showDur);
   v.addEventListener('timeupdate', () => {
     const t = v.currentTime; let k = 0;
