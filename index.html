@@ -35,7 +35,8 @@ a{color:inherit}
 h1{margin:0;font-size:clamp(34px,6.4vw,64px);line-height:1.18;font-weight:800;max-width:15ch;text-wrap:balance}
 h1 span{color:var(--gold2)}
 .tag{margin:14px 0 0;font-size:clamp(18px,2.4vw,23px);font-weight:600;color:#e8edf4;max-width:40ch}
-.topic{margin:6px 0 0;color:var(--muted);font-weight:600;letter-spacing:.01em;text-align:right}
+.topic{margin:6px 0 0;color:var(--muted);font-weight:600;letter-spacing:.01em}
+.topic[hidden]{display:none}
 .credit{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 20px;border-radius:999px;background:var(--gold);color:#0a1a30;font-weight:800;font-size:17px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:14px;font:700 17px "Cairo",sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--gold2);background:transparent;color:var(--ink)}
@@ -61,7 +62,6 @@ video{position:absolute;inset:0;width:100%;height:100%;display:block;background:
 .chap button:hover{background:rgba(255,255,255,.06)}
 .chap button.on{background:rgba(201,162,39,.18);color:var(--gold2)}
 .chap .t{flex:none;min-width:48px;font:700 14px "Cairo",sans-serif;color:var(--gold2);direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
-.ltr .chap button,.ltr .meta{direction:ltr}
 /* figures */
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
 .fig{background:linear-gradient(160deg,#16335a,#10284a);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
@@ -82,25 +82,25 @@ footer p{margin:0}
 <body>
 <header class="hero">
   <div class="wrap">
-    <p class="eyebrow">عرض تعريفي بالعربية والإنجليزية والإيطالية</p>
-    <h1>مبادرات البنك المركزي المصري <span>للتمويل العقاري</span></h1>
-    <p class="tag">منظومة متكاملة للتملك والاستقرار السكني والتمويل المستدام</p>
-    <p class="topic" dir="ltr" lang="en">Egypt mortgage initiatives</p>
-    <div class="credit">تم الإعداد بواسطة محمود الجارحي</div>
+    <p class="eyebrow" data-k="eyebrow">عرض تعريفي بالعربية والإنجليزية والإيطالية</p>
+    <h1 data-k="h1" data-html="1">مبادرات البنك المركزي المصري <span>للتمويل العقاري</span></h1>
+    <p class="tag" data-k="tag">منظومة متكاملة للتملك والاستقرار السكني والتمويل المستدام</p>
+    <p class="topic" id="topic" dir="ltr" lang="en">Egypt mortgage initiatives</p>
+    <div class="credit" data-k="credit">تم الإعداد بواسطة محمود الجارحي</div>
     <div class="cta">
-      <a class="btn primary" href="#watch"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>شاهد العرض</a>
-      <a class="btn" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.5-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>شارك على واتساب</a>
+      <a class="btn primary" href="#watch" id="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span data-k="watchBtn">شاهد العرض</span></a>
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.5.3.2.5.1.7-.1l.9-1.1c.2-.3.5-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg><span data-k="waBtn">شارك على واتساب</span></a>
     </div>
   </div>
 </header>
 
 <main>
   <section id="watch">
-    <div class="wrap" id="player-wrap">
-      <h2>شاهد العرض بلغتك</h2>
-      <p class="lead">نفس المحتوى في ثلاث نسخ. اختار اللغة، أو انتقل مباشرة لأي جزء من قائمة الفصول.</p>
-      <div class="tabs" role="tablist" aria-label="لغة الفيديو">
-        <button class="tab" role="tab" id="tab-ar" data-lang="ar" aria-selected="true">العربية</button>
+    <div class="wrap">
+      <h2 data-k="watchH">شاهد العرض بلغتك</h2>
+      <p class="lead" data-k="watchLead">نفس المحتوى في ثلاث نسخ. اختار اللغة، أو انتقل مباشرة لأي جزء من قائمة الفصول.</p>
+      <div class="tabs" role="tablist" id="tabs" aria-label="لغة الفيديو">
+        <button class="tab" role="tab" id="tab-ar" data-lang="ar" aria-selected="true" lang="ar">العربية</button>
         <button class="tab" role="tab" id="tab-en" data-lang="en" aria-selected="false" lang="en">English</button>
         <button class="tab" role="tab" id="tab-it" data-lang="it" aria-selected="false" lang="it">Italiano</button>
       </div>
@@ -110,7 +110,7 @@ footer p{margin:0}
           <div class="meta"><span id="vlabel">الفيديو العربي</span><span><b id="vdur"></b></span></div>
         </div>
         <aside class="chap" aria-labelledby="chap-t">
-          <h3 id="chap-t">فصول الفيديو</h3>
+          <h3 id="chap-t" data-k="chapters">فصول الفيديو</h3>
           <ol id="chaps"></ol>
         </aside>
       </div>
@@ -119,85 +119,149 @@ footer p{margin:0}
 
   <section>
     <div class="wrap">
-      <h2>المنظومة بالأرقام</h2>
-      <p class="lead">مؤشرات من العرض، وكل رقم معاه مصدره.</p>
-      <div class="figs">
-        <div class="fig"><div class="n">منذ 2014</div><div class="l">أكثر من 10 سنوات من الخبرة التشغيلية</div><div class="s">المصدر: منشورات البنك المركزي المصري</div></div>
-        <div class="fig"><div class="n">100 مليار جنيه</div><div class="l">مبادرة يوليو 2021 بعائد <span dir="ltr">3%</span></div><div class="s">المصدر: البنك المركزي المصري</div></div>
-        <div class="fig"><div class="n">36 بنكًا</div><div class="l">تعمل في السوق</div><div class="s">المصدر: بيانات البنك المركزي، يونيو 2025</div></div>
-        <div class="fig"><div class="n">29 شركة</div><div class="l">تمويل وإعادة تمويل عقاري</div><div class="s">المصدر: الرقابة المالية، نهاية 2025</div></div>
-        <div class="fig"><div class="n">3.02 مليار جنيه</div><div class="l">تمويل في الربع الأول 2025</div><div class="s">المصدر: تقرير الرقابة المالية</div></div>
-        <div class="fig"><div class="n">4,838 مستفيدًا</div><div class="l">في الربع الأول 2025</div><div class="s">المصدر: تقرير الرقابة المالية</div></div>
-      </div>
-      <p class="note">الأرقام في الفيديوهات من خطابات البنك المركزي الرسمية وتقارير الجهات المذكورة، ومصدر كل رقم مكتوب على الشاشة.</p>
+      <h2 data-k="figsH">المنظومة بالأرقام</h2>
+      <p class="lead" data-k="figsLead">مؤشرات من العرض، وكل رقم معاه مصدره.</p>
+      <div class="figs" id="figs"></div>
+      <p class="note" data-k="note">الأرقام في الفيديوهات من خطابات البنك المركزي الرسمية وتقارير الجهات المذكورة، ومصدر كل رقم مكتوب على الشاشة.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>مبادرات البنك المركزي المصري للتمويل العقاري</p>
-    <p class="sig">تم الإعداد بواسطة محمود الجارحي · <span class="en" lang="en">Prepared by Mahmoud Elgarhy</span></p>
-    <div class="copy"><button class="btn" id="copy" type="button">انسخ رابط الصفحة</button><span class="toast" id="toast" aria-live="polite"></span></div>
+    <p data-k="footT">مبادرات البنك المركزي المصري للتمويل العقاري</p>
+    <p class="sig" data-k="credit">تم الإعداد بواسطة محمود الجارحي</p>
+    <div class="copy"><button class="btn" id="copy" type="button" data-k="copy">انسخ رابط الصفحة</button><span class="toast" id="toast" aria-live="polite"></span></div>
   </div>
 </footer>
 
 <script>
 {
-  const DATA = {
-    ar: { src: 'mortgage_ar.mp4', poster: 'poster_ar.jpg', label: 'الفيديو العربي', dir: 'rtl', unit: 'دقيقة',
+  const URL0 = 'https://mahmoudmortgage6-arch.github.io/egypt-mortgage-initiatives/';
+  const T = {
+    ar: { dir: 'rtl', title: 'مبادرات البنك المركزي المصري للتمويل العقاري | محمود الجارحي',
+      eyebrow: 'عرض تعريفي بالعربية والإنجليزية والإيطالية',
+      h1: 'مبادرات البنك المركزي المصري <span>للتمويل العقاري</span>',
+      tag: 'منظومة متكاملة للتملك والاستقرار السكني والتمويل المستدام',
+      credit: 'تم الإعداد بواسطة محمود الجارحي', watchBtn: 'شاهد العرض', waBtn: 'شارك على واتساب',
+      watchH: 'شاهد العرض بلغتك', watchLead: 'نفس المحتوى في ثلاث نسخ. اختار اللغة، أو انتقل مباشرة لأي جزء من قائمة الفصول.',
+      tabs: 'لغة الفيديو', chapters: 'فصول الفيديو', label: 'الفيديو العربي', unit: 'دقيقة',
+      figsH: 'المنظومة بالأرقام', figsLead: 'مؤشرات من العرض، وكل رقم معاه مصدره.',
+      figs: [['منذ 2014', 'أكثر من 10 سنوات من الخبرة التشغيلية', 'المصدر: منشورات البنك المركزي المصري'],
+             ['100 مليار جنيه', 'مبادرة يوليو 2021 بعائد <span dir="ltr">3%</span>', 'المصدر: البنك المركزي المصري'],
+             ['36 بنكًا', 'تعمل في السوق', 'المصدر: بيانات البنك المركزي، يونيو 2025'],
+             ['29 شركة', 'تمويل وإعادة تمويل عقاري', 'المصدر: الرقابة المالية، نهاية 2025'],
+             ['3.02 مليار جنيه', 'تمويل في الربع الأول 2025', 'المصدر: تقرير الرقابة المالية'],
+             ['4,838 مستفيدًا', 'في الربع الأول 2025', 'المصدر: تقرير الرقابة المالية']],
+      note: 'الأرقام في الفيديوهات من خطابات البنك المركزي الرسمية وتقارير الجهات المذكورة، ومصدر كل رقم مكتوب على الشاشة.',
+      footT: 'مبادرات البنك المركزي المصري للتمويل العقاري', copy: 'انسخ رابط الصفحة', copied: 'اتنسخ الرابط',
+      wa: 'مبادرات البنك المركزي المصري للتمويل العقاري: صفحة تعريفية بالعربية والإنجليزية والإيطالية. تم الإعداد بواسطة محمود الجارحي' },
+    en: { dir: 'ltr', title: "The Central Bank of Egypt's Mortgage Finance Initiatives | Mahmoud Elgarhy",
+      eyebrow: 'An explainer in Arabic, English and Italian',
+      h1: "The Central Bank of Egypt's <span>Mortgage Finance Initiatives</span>",
+      tag: 'An integrated system for homeownership, housing stability and sustainable finance',
+      credit: 'Prepared by Mahmoud Elgarhy', watchBtn: 'Watch the presentation', waBtn: 'Share on WhatsApp',
+      watchH: 'Watch in your language', watchLead: 'The same content in three versions. Pick a language, or jump straight to any part from the chapter list.',
+      tabs: 'Video language', chapters: 'Chapters', label: 'English video', unit: 'min',
+      figsH: 'The system in numbers', figsLead: 'Indicators from the presentation, each with its source.',
+      figs: [['Since 2014', 'More than 10 years of operating experience', 'Source: Central Bank of Egypt circulars'],
+             ['EGP 100bn', 'July 2021 initiative at 3%', 'Source: Central Bank of Egypt'],
+             ['36 banks', 'Operating in the market', 'Source: CBE data, June 2025'],
+             ['29 companies', 'Mortgage finance and refinancing', 'Source: FRA, end-2025'],
+             ['EGP 3.02bn', 'Financed in Q1 2025', 'Source: FRA report'],
+             ['4,838', 'Beneficiaries in Q1 2025', 'Source: FRA report']],
+      note: 'Figures in the videos come from official Central Bank of Egypt circulars and reports of the named bodies; the source of each figure is shown on screen.',
+      footT: "The Central Bank of Egypt's mortgage finance initiatives", copy: 'Copy page link', copied: 'Link copied',
+      wa: "Egypt's mortgage finance initiatives: an explainer page in Arabic, English and Italian. Prepared by Mahmoud Elgarhy" },
+    it: { dir: 'ltr', title: "Le iniziative della Banca Centrale d'Egitto per il finanziamento ipotecario | Mahmoud Elgarhy",
+      eyebrow: 'Una presentazione in arabo, inglese e italiano',
+      h1: "Le iniziative della Banca Centrale d'Egitto <span>per il finanziamento ipotecario</span>",
+      tag: 'Un sistema integrato per la proprietà della casa, la stabilità abitativa e il finanziamento sostenibile',
+      credit: 'Preparato da Mahmoud Elgarhy', watchBtn: 'Guarda la presentazione', waBtn: 'Condividi su WhatsApp',
+      watchH: 'Guarda nella tua lingua', watchLead: "Lo stesso contenuto in tre versioni. Scegli la lingua o vai direttamente a qualsiasi parte dall'elenco dei capitoli.",
+      tabs: 'Lingua del video', chapters: 'Capitoli', label: 'Video italiano', unit: 'min',
+      figsH: 'Il sistema in cifre', figsLead: 'Indicatori tratti dalla presentazione, ciascuno con la sua fonte.',
+      figs: [['Dal 2014', 'Oltre 10 anni di esperienza operativa', "Fonte: circolari della Banca Centrale d'Egitto"],
+             ['EGP 100 mld', 'Iniziativa di luglio 2021 al 3%', "Fonte: Banca Centrale d'Egitto"],
+             ['36 banche', 'Operanti nel mercato', 'Fonte: dati CBE, giugno 2025'],
+             ['29 società', 'Di finanziamento e rifinanziamento ipotecario', 'Fonte: FRA, fine 2025'],
+             ['EGP 3,02 mld', 'Finanziati nel 1° trimestre 2025', 'Fonte: rapporto FRA'],
+             ['4.838', 'Beneficiari nel 1° trimestre 2025', 'Fonte: rapporto FRA']],
+      note: "Le cifre nei video provengono dalle circolari ufficiali della Banca Centrale d'Egitto e dai rapporti degli enti citati; la fonte di ogni dato è indicata sullo schermo.",
+      footT: "Le iniziative della Banca Centrale d'Egitto per il finanziamento ipotecario", copy: 'Copia il link della pagina', copied: 'Link copiato',
+      wa: "Le iniziative egiziane di finanziamento ipotecario: una pagina di presentazione in arabo, inglese e italiano. Preparato da Mahmoud Elgarhy" }
+  };
+  const VID = {
+    ar: { src: 'mortgage_ar.mp4', poster: 'poster_ar.jpg',
       ch: [[0,'من الإيجار إلى التملك'],[26,'التاريخ التشغيلي'],[67,'حجم السوق والإنجازات'],[109.5,'مسارا التمويل'],[151,'المحددات وأسعار العائد'],[202.5,'تنوع الوحدات'],[240,'الإطار التشريعي والضمانات'],[298.5,'الصرف المشروط والاحتجاز'],[339,'الدعم الحكومي وقيمة العميل'],[382,'الفرصة المصرفية'],[419.5,'الرسالة الختامية']] },
-    en: { src: 'mortgage_en.mp4', poster: 'poster_en.jpg', label: 'English video', dir: 'ltr', unit: 'min',
+    en: { src: 'mortgage_en.mp4', poster: 'poster_en.jpg',
       ch: [[0,'From Renting to Homeownership'],[43,'Track Record'],[93,'Market Size & Achievements'],[141,'Two Financing Channels'],[191.5,'Parameters & Rates'],[246.5,'Diversified Properties'],[292.5,'Legal Framework & Collateral'],[361.5,'Conditional Disbursement'],[407,'Government Support & Value'],[454.5,'Banking Opportunities'],[503.5,'Closing Message']] },
-    it: { src: 'mortgage_it.mp4', poster: 'poster_it.jpg', label: 'Video italiano', dir: 'ltr', unit: 'min',
+    it: { src: 'mortgage_it.mp4', poster: 'poster_it.jpg',
       ch: [[0,"Dall'affitto alla casa di proprietà"],[45.5,'Esperienza consolidata'],[102.5,'Dimensioni del mercato e risultati'],[131,'Due canali di finanziamento'],[183,'Parametri e tassi'],[240.5,'Categorie di immobili'],[291,'Quadro giuridico e garanzie'],[363.5,'Erogazione condizionata'],[416,'Sostegno pubblico e valore'],[469,'Opportunità per le banche'],[522.5,'Messaggio finale']] }
   };
-  const v = document.getElementById('v'), list = document.getElementById('chaps');
-  const wrap = document.getElementById('player-wrap'), lab = document.getElementById('vlabel'), dur = document.getElementById('vdur');
-  const chapT = document.getElementById('chap-t');
+  const $ = id => document.getElementById(id);
+  const v = $('v'), list = $('chaps'), dur = $('vdur');
   let cur = 'ar';
   const fmt = s => { s = Math.floor(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const showDur = () => { if (isFinite(v.duration)) dur.textContent = fmt(v.duration) + ' ' + T[cur].unit; };
+
   function renderChaps() {
-    const d = DATA[cur];
     list.innerHTML = '';
-    d.ch.forEach(([t, name], i) => {
+    VID[cur].ch.forEach(([t, name]) => {
       const li = document.createElement('li'), b = document.createElement('button');
-      b.type = 'button'; b.dataset.t = t;
-      const s1 = document.createElement('span'); s1.className = 't'; s1.textContent = fmt(t);
-      const s2 = document.createElement('span'); s2.textContent = name;
-      b.append(s1, s2);
+      b.type = 'button';
+      const a = document.createElement('span'); a.className = 't'; a.textContent = fmt(t);
+      const n = document.createElement('span'); n.textContent = name;
+      b.append(a, n);
       b.addEventListener('click', () => { v.currentTime = t + 0.05; const p = v.play(); if (p) p.catch(() => {}); });
       li.append(b); list.append(li);
     });
-    chapT.textContent = cur === 'ar' ? 'فصول الفيديو' : cur === 'en' ? 'Chapters' : 'Capitoli';
   }
-  function setLang(l) {
-    if (l === cur && v.getAttribute('src') === DATA[l].src) return;
-    cur = l; const d = DATA[l];
-    v.pause(); v.poster = d.poster; v.src = d.src; v.load();
-    lab.textContent = d.label; lab.lang = l; dur.textContent = '';
-    wrap.classList.toggle('ltr', d.dir === 'ltr');
+  function renderFigs() {
+    const box = $('figs'); box.innerHTML = '';
+    T[cur].figs.forEach(([n, l, s]) => {
+      const d = document.createElement('div'); d.className = 'fig';
+      [['n', n], ['l', l], ['s', s]].forEach(([c, txt]) => { const e = document.createElement('div'); e.className = c; e.innerHTML = txt; d.append(e); });
+      box.append(d);
+    });
+  }
+  function applyText() {
+    const t = T[cur], root = document.documentElement;
+    root.lang = cur; root.dir = t.dir; document.title = t.title;
+    document.querySelectorAll('[data-k]').forEach(e => {
+      const val = t[e.dataset.k]; if (val == null) return;
+      if (e.dataset.html) e.innerHTML = val; else e.textContent = val;
+    });
+    $('tabs').setAttribute('aria-label', t.tabs);
+    $('vlabel').textContent = t.label;
+    $('topic').hidden = cur !== 'ar';
+    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(t.wa + '\n' + URL0 + (cur === 'ar' ? '' : '#' + cur));
+    $('toast').textContent = '';
+    renderFigs();
+  }
+  function setLang(l, fromLoad) {
+    if (!VID[l]) l = 'ar';
+    const changeVideo = v.getAttribute('src') !== VID[l].src;
+    cur = l;
+    if (changeVideo) { v.pause(); v.poster = VID[l].poster; v.src = VID[l].src; v.load(); dur.textContent = ''; }
     document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.lang === l)));
-    renderChaps();
+    applyText(); renderChaps(); showDur();
+    if (!fromLoad) { try { history.replaceState(null, '', l === 'ar' ? location.pathname : '#' + l); } catch (e) {} }
   }
   document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setLang(t.dataset.lang)));
-  const showDur = () => { if (isFinite(v.duration)) dur.textContent = fmt(v.duration) + ' ' + DATA[cur].unit; };
   v.addEventListener('loadedmetadata', showDur);
-  if (v.readyState >= 1) showDur();
   v.addEventListener('timeupdate', () => {
-    const t = v.currentTime, btns = list.querySelectorAll('button');
-    let k = 0; DATA[cur].ch.forEach(([s], i) => { if (t >= s) k = i; });
-    btns.forEach((b, i) => b.classList.toggle('on', i === k));
+    const t = v.currentTime; let k = 0;
+    VID[cur].ch.forEach(([s], i) => { if (t >= s) k = i; });
+    list.querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === k));
   });
-  const url = 'https://mahmoudmortgage6-arch.github.io/egypt-mortgage-initiatives/';
-  const msg = 'مبادرات البنك المركزي المصري للتمويل العقاري: صفحة تعريفية بالعربية والإنجليزية والإيطالية. تم الإعداد بواسطة محمود الجارحي\n' + url;
-  document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
-  const toast = document.getElementById('toast');
-  document.getElementById('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(url); toast.textContent = 'اتنسخ الرابط'; }
-    catch (e) { toast.textContent = url; }
+  $('copy').addEventListener('click', async () => {
+    const link = URL0 + (cur === 'ar' ? '' : '#' + cur);
+    try { await navigator.clipboard.writeText(link); $('toast').textContent = T[cur].copied; }
+    catch (e) { $('toast').textContent = link; }
   });
-  renderChaps();
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VID[h] && h !== cur) setLang(h, true); });
+  setLang(VID[location.hash.slice(1)] ? location.hash.slice(1) : 'ar', true);
 }
 </script>
 </body>
