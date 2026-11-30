@@ -188,10 +188,14 @@ body.noscroll{overflow:hidden}
 .reqact{display:flex;gap:8px;flex-wrap:wrap}
 .reqmsg{margin:0;font-weight:700;color:#a6eec0}
 .reqmsg:empty{display:none}
+.reqmsg span[dir=ltr]{white-space:nowrap}
 .reqbtn[aria-expanded=true]{border-color:var(--gold);color:var(--gold2)}
 .viewer.full .reqbox{max-height:40vh;overflow:auto}
 .logw{margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
 .logw h3{margin:0;font-size:clamp(22px,3vw,28px);font-weight:800}
+.logact{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+#bd-doc-msg{margin:0 0 12px}
+@media (max-width:640px){.logact .vbtn,.reqact .vbtn{flex:1 1 100%;white-space:normal}}
 .lgrid{display:grid;gap:10px;margin-top:6px}
 .li{padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .lh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
@@ -333,12 +337,11 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
                 <p class="reqctx" id="bd-req-ctx"></p>
                 <label for="bd-req-tx" data-b="rqText">التعديل المطلوب</label>
                 <textarea id="bd-req-tx" rows="3"></textarea>
-                <label for="bd-req-by" data-b="rqBy">مقدم الطلب</label>
+                <label for="bd-req-by" data-b="rqBy">اسم المدير المراجع</label>
                 <input id="bd-req-by" type="text" autocomplete="name">
                 <div class="reqact">
-                  <button class="vbtn gold" type="button" id="bd-req-wa" data-b="rqWa">إرسال الطلب عبر واتساب</button>
-                  <button class="vbtn" type="button" id="bd-req-claude" data-b="rqClaude">تسجيل الطلب وفتح Claude للتنفيذ</button>
-                  <button class="vbtn" type="button" id="bd-req-copy" data-b="rqCopy">نسخ نص الطلب</button>
+                  <button class="vbtn gold" type="button" id="bd-req-add" data-b="rqAdd">إضافة إلى ملف الملاحظات</button>
+                  <button class="vbtn" type="button" id="bd-req-doc" data-b="rqDoc">تنزيل ملف الملاحظات Word</button>
                 </div>
                 <p class="reqmsg" id="bd-req-msg" aria-live="polite"></p>
               </div>
@@ -358,6 +361,12 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
         <div class="logw" id="bd-logw">
           <h3 data-b="logH">سجل التعديلات</h3>
           <p class="lead" data-b="logLead"></p>
+          <div class="logact">
+            <button class="vbtn gold" type="button" id="bd-doc-dl" data-b="rqDoc">تنزيل ملف الملاحظات Word</button>
+            <button class="vbtn" type="button" id="bd-doc-merge" data-b="docMerge">تجميع ملفات المراجعين</button>
+            <input type="file" id="bd-doc-in" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden>
+          </div>
+          <p class="reqmsg" id="bd-doc-msg" aria-live="polite"></p>
           <div class="lgrid" id="bd-log"></div>
         </div>
         <div class="calc" id="bd-calc">
@@ -527,10 +536,14 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPitchH: 'رسالة العرض',
       grpMainTag: 'العرض الرئيسي', grpMain: 'منتجات مبادرة البنك المركزي المصري', grpMainSub: 'منتجات التمويل العقاري في بنك الإسكندرية ضمن المبادرة',
       grpSideTag: 'للاطلاع', grpSide: 'مبادرة الإسكان الوطنية · Piano Casa', grpSideSub: 'التجربة الإيطالية لمن يريد الاطلاع على السوق الخارجي',
-      rqOpen: 'طلب تعديل على هذه الشريحة', rqText: 'التعديل المطلوب', rqPh: 'اكتب ما طلبه مجلس الإدارة على هذه الشريحة', rqBy: 'مقدم الطلب',
-      rqClaude: 'تسجيل الطلب وفتح Claude للتنفيذ', rqWa: 'إرسال الطلب عبر واتساب', rqCopy: 'نسخ نص الطلب', rqEmpty: 'اكتب التعديل المطلوب أولاً',
+      rqOpen: 'طلب تعديل على هذه الشريحة', rqText: 'التعديل المطلوب', rqPh: 'اكتب ما طلبه مجلس الإدارة على هذه الشريحة', rqBy: 'اسم المدير المراجع',
+      rqClaude: 'تسجيل الطلب وفتح Claude للتنفيذ', rqAdd: 'إضافة إلى ملف الملاحظات', rqDoc: 'تنزيل ملف الملاحظات Word', docMerge: 'تجميع ملفات المراجعين', rqWa: 'إرسال الطلب عبر واتساب', rqCopy: 'نسخ نص الطلب', rqEmpty: 'اكتب التعديل المطلوب أولاً',
       rqDone: 'تم تسجيل الطلب {id} ونسخ نصه. الصقه في محادثة Claude التي فُتحت ليتم التنفيذ.', rqDoneWa: 'تم تسجيل الطلب {id} وفُتح واتساب برسالة جاهزة برقم الشريحة، اضغط إرسال.', rqCopied: 'تم تسجيل الطلب {id} ونسخ نصه.',
-      bdTabLog: 'السجل', logH: 'سجل التعديلات', logLead: 'كل طلب يُسجل برقم، وتتحول حالته إلى تم التنفيذ فور تحديث العرض.',
+      rqAdded: 'تمت إضافة الملاحظة {id} إلى ملف الملاحظات على هذا الجهاز.', docDone: 'تم تنزيل ملف الملاحظات، عدد الملاحظات: {n}.',
+      docMerged: 'تم التجميع وتنزيل الملف المجمع. الملاحظات الجديدة: {n} · الملفات المقروءة: {f} · إجمالي الملاحظات: {t}.', docBad: 'تعذرت قراءة الملف {name}، استخدم ملف ملاحظات Word المنزل من هذه الصفحة.',
+      docTitle: 'ملف ملاحظات مجلس الإدارة', docClass: 'للاستخدام الداخلي فقط', docDate: 'تاريخ التنزيل', docCount: 'عدد الملاحظات', docRev: 'المديرون المراجعون', stRev: 'قيد المراجعة',
+      docCols: ['م', 'رقم الملاحظة', 'التاريخ', 'المدير المراجع', 'العرض', 'الشريحة', 'عنوان الشريحة', 'الملاحظة المطلوبة', 'الحالة', 'المرجع'],
+      bdTabLog: 'السجل', logH: 'سجل التعديلات', logLead: 'كل ملاحظة تُحفظ برقم في ملف الملاحظات على هذا الجهاز. نزّل ملف Word وأرسله عبر البريد الداخلي للبنك، ومن تجميع ملفات المراجعين تُدمج ملفات كل المديرين في ملف واحد. تتحول حالة الملاحظة إلى تم التنفيذ فور تحديث العرض.',
       stDone: 'تم التنفيذ', stOpen: 'قيد التنفيذ', stLocal: 'مسجل على هذا الجهاز', logEmpty: 'لا توجد طلبات بعد.', logDel: 'حذف من هذا الجهاز', logCopy: 'نسخ', logAll: 'كل العروض',
       tplTitle: 'طلب تعديل من مجلس الإدارة', tplId: 'رقم الطلب', tplDeck: 'العرض', tplRef: 'المرجع', tplBy: 'مقدم الطلب', tplReq: 'المطلوب', tplSite: 'الرابط',
       calcH: 'حاسبة القسط الثابت والمتزايد',
@@ -562,10 +575,14 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPitchH: 'Key message',
       grpMainTag: 'Main presentation', grpMain: 'Central Bank of Egypt Initiative Products', grpMainSub: 'AlexBank mortgage products under the initiative',
       grpSideTag: 'For reference', grpSide: 'National Housing Initiative · Piano Casa', grpSideSub: 'The Italian model, for a look at the international market',
-      rqOpen: 'Request a change to this slide', rqText: 'Requested change', rqPh: 'Write what the Board asked to change on this slide', rqBy: 'Requested by',
-      rqClaude: 'Log the request and open Claude', rqWa: 'Send request via WhatsApp', rqCopy: 'Copy request text', rqEmpty: 'Please write the requested change first',
+      rqOpen: 'Request a change to this slide', rqText: 'Requested change', rqPh: 'Write what the Board asked to change on this slide', rqBy: 'Reviewer name',
+      rqClaude: 'Log the request and open Claude', rqAdd: 'Add to the notes file', rqDoc: 'Download notes file, Word', docMerge: 'Merge reviewers\' files', rqWa: 'Send request via WhatsApp', rqCopy: 'Copy request text', rqEmpty: 'Please write the requested change first',
       rqDone: 'Request {id} is logged and copied. Paste it into the Claude chat that opened to have it done.', rqDoneWa: 'Request {id} is logged and WhatsApp is open with the message ready, slide number included. Tap send.', rqCopied: 'Request {id} is logged and copied.',
-      bdTabLog: 'Log', logH: 'Change log', logLead: 'Every request gets a number, and its status turns to done as soon as the presentation is updated.',
+      rqAdded: 'Note {id} was added to the notes file on this device.', docDone: 'Notes file downloaded. Number of notes: {n}.',
+      docMerged: 'Merged and downloading the combined file. New notes: {n} · Files read: {f} · Total notes: {t}.', docBad: 'Could not read {name}; use a Word notes file downloaded from this page.',
+      docTitle: 'Board notes file', docClass: 'Internal use only', docDate: 'Downloaded on', docCount: 'Number of notes', docRev: 'Reviewing managers', stRev: 'Under review',
+      docCols: ['No.', 'Note no.', 'Date', 'Reviewer', 'Presentation', 'Slide', 'Slide title', 'Requested change', 'Status', 'Reference'],
+      bdTabLog: 'Log', logH: 'Change log', logLead: 'Each note is saved with a number in the notes file on this device. Download the Word file and send it through the bank\'s internal email; Merge reviewers\' files combines every manager\'s file into one. A note turns to done as soon as the presentation is updated.',
       stDone: 'Done', stOpen: 'In progress', stLocal: 'Logged on this device', logEmpty: 'No requests yet.', logDel: 'Remove from this device', logCopy: 'Copy', logAll: 'All presentations',
       tplTitle: 'Board change request', tplId: 'Request no.', tplDeck: 'Presentation', tplRef: 'Reference', tplBy: 'Requested by', tplReq: 'Change', tplSite: 'Link',
       calcH: 'Fixed and step-up installment calculator',
@@ -597,10 +614,14 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPitchH: 'Messaggio chiave',
       grpMainTag: 'Presentazione principale', grpMain: "Prodotti dell'iniziativa della Banca Centrale d'Egitto", grpMainSub: "I mutui di AlexBank nell'ambito dell'iniziativa",
       grpSideTag: 'Approfondimento', grpSide: 'Iniziativa Nazionale per la Casa · Piano Casa', grpSideSub: 'Il modello italiano, per uno sguardo al mercato estero',
-      rqOpen: 'Richiedi una modifica a questa slide', rqText: 'Modifica richiesta', rqPh: 'Scrivi cosa ha chiesto il Consiglio per questa slide', rqBy: 'Richiesto da',
-      rqClaude: 'Registra la richiesta e apri Claude', rqWa: 'Invia la richiesta con WhatsApp', rqCopy: 'Copia il testo', rqEmpty: 'Scrivi prima la modifica richiesta',
+      rqOpen: 'Richiedi una modifica a questa slide', rqText: 'Modifica richiesta', rqPh: 'Scrivi cosa ha chiesto il Consiglio per questa slide', rqBy: 'Nome del revisore',
+      rqClaude: 'Registra la richiesta e apri Claude', rqAdd: 'Aggiungi al file delle note', rqDoc: 'Scarica il file delle note, Word', docMerge: 'Unisci i file dei revisori', rqWa: 'Invia la richiesta con WhatsApp', rqCopy: 'Copia il testo', rqEmpty: 'Scrivi prima la modifica richiesta',
       rqDone: 'Richiesta {id} registrata e copiata. Incollala nella chat di Claude appena aperta per l\'esecuzione.', rqDoneWa: 'Richiesta {id} registrata; WhatsApp è aperto con il messaggio pronto e il numero della slide. Premi invia.', rqCopied: 'Richiesta {id} registrata e copiata.',
-      bdTabLog: 'Registro', logH: 'Registro delle modifiche', logLead: 'Ogni richiesta ha un numero e il suo stato diventa completata non appena la presentazione viene aggiornata.',
+      rqAdded: 'Nota {id} aggiunta al file delle note su questo dispositivo.', docDone: 'File delle note scaricato. Numero di note: {n}.',
+      docMerged: 'Unione completata, file unico in download. Nuove note: {n} · File letti: {f} · Totale note: {t}.', docBad: 'Impossibile leggere {name}; usa un file Word delle note scaricato da questa pagina.',
+      docTitle: 'File delle note del Consiglio', docClass: 'Solo per uso interno', docDate: 'Scaricato il', docCount: 'Numero di note', docRev: 'Revisori', stRev: 'In revisione',
+      docCols: ['N.', 'N. nota', 'Data', 'Revisore', 'Presentazione', 'Slide', 'Titolo della slide', 'Modifica richiesta', 'Stato', 'Riferimento'],
+      bdTabLog: 'Registro', logH: 'Registro delle modifiche', logLead: 'Ogni nota viene salvata con un numero nel file delle note su questo dispositivo. Scarica il file Word e invialo tramite la posta interna della banca; Unisci i file dei revisori combina i file di tutti i dirigenti in uno solo. La nota diventa completata non appena la presentazione viene aggiornata.',
       stDone: 'Completata', stOpen: 'In corso', stLocal: 'Registrata su questo dispositivo', logEmpty: 'Nessuna richiesta.', logDel: 'Rimuovi da questo dispositivo', logCopy: 'Copia', logAll: 'Tutte le presentazioni',
       tplTitle: 'Richiesta di modifica del Consiglio', tplId: 'Richiesta n.', tplDeck: 'Presentazione', tplRef: 'Riferimento', tplBy: 'Richiesto da', tplReq: 'Modifica', tplSite: 'Link',
       calcH: 'Calcolatore di rata fissa e crescente',
@@ -858,7 +879,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
   }, { passive: true });
 
   /* ---------- edit requests and change log ---------- */
-  const RKEY = 'bd_requests_v1';
+  const RKEY = 'bd_requests_v1', BYKEY = 'bd_reviewer_v1';
   const loadReq = () => { try { return JSON.parse(localStorage.getItem(RKEY) || '[]'); } catch (e) { return []; } };
   const saveReq = a => { try { localStorage.setItem(RKEY, JSON.stringify(a)); } catch (e) {} };
   const pad = n => String(n).padStart(2, '0');
@@ -894,21 +915,24 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     const all = loadReq();
     if (all.some(x => x.id === r.id)) r.id += '-' + (all.filter(x => x.id.startsWith(r.id)).length + 1);
     all.unshift(r); saveReq(all);
-    const s = reqText(r, mode === 'wa');
-    if (mode === 'claude') { copyText(s); window.open(MAN.edit.url, '_blank', 'noopener'); rmsg(B[L].rqDone, r.id); }
-    else if (mode === 'wa') { window.open('https://wa.me/' + ((MAN.edit && MAN.edit.wa) || '') + '?text=' + encodeURIComponent(s), '_blank', 'noopener'); rmsg(B[L].rqDoneWa, r.id); }
-    else { copyText(s); rmsg(B[L].rqCopied, r.id); }
+    try { localStorage.setItem(BYKEY, r.by); } catch (e) {}
+    rmsg(B[L].rqAdded, r.id);
     $('bd-req-tx').value = '';
     renderLog();
   }
   $('bd-req-open').addEventListener('click', () => {
     const box = $('bd-req-box'), open = box.hidden;
     box.hidden = !open; $('bd-req-open').setAttribute('aria-expanded', String(open)); rmsg('');
-    if (open && MAN) { renderNote(); $('bd-req-tx').focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' }); }
+    if (open && MAN) {
+      if (!$('bd-req-by').value) { try { $('bd-req-by').value = localStorage.getItem(BYKEY) || ''; } catch (e) {} }
+      renderNote(); $('bd-req-tx').focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' });
+    }
   });
-  $('bd-req-claude').addEventListener('click', () => submitReq('claude'));
-  $('bd-req-wa').addEventListener('click', () => submitReq('wa'));
-  $('bd-req-copy').addEventListener('click', () => submitReq('copy'));
+  $('bd-req-add').addEventListener('click', () => submitReq('add'));
+  $('bd-req-doc').addEventListener('click', () => downloadNotes(false, $('bd-req-msg')));
+  $('bd-doc-dl').addEventListener('click', () => downloadNotes(false, $('bd-doc-msg')));
+  $('bd-doc-merge').addEventListener('click', () => $('bd-doc-in').click());
+  $('bd-doc-in').addEventListener('change', ev => { const fs = [...ev.target.files]; ev.target.value = ''; if (fs.length) mergeNotes(fs); });
   function renderLog() {
     const box = $('bd-log');
     if (!MAN) { box.innerHTML = ''; return; }
@@ -917,7 +941,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     const where = (dk, sl, n) => dk ? deckName(dk) + (sl ? ' · ' + t.bdSlide.replace('{i}', sl).replace('{n}', n || (MAN.decks.find(x => x.id === dk) || { slides: [] }).slides.length) : '') : t.logAll;
     const items = loc.map(r => {
       const p = pub.find(x => x.id === r.id);
-      return { id: r.id, date: ymd(new Date(r.ts)), st: p ? p.status : 'local', where: where(r.deck, r.slide, r.n), req: r.text, by: r.by, res: p ? txt(p.res) : '', local: r };
+      return { id: r.id, date: ymd(new Date(r.ts)), st: p ? p.status : 'local', where: r.deck ? where(r.deck, r.slide, r.n) : (r.dl || t.logAll), req: r.text, by: r.by, res: p ? txt(p.res) : '', local: r };
     }).concat(pub.filter(p => !loc.some(r => r.id === p.id)).map(p => ({ id: p.id, date: p.date, st: p.status, where: where(p.deck, p.slide), req: txt(p.req), by: p.by || '', res: txt(p.res) })));
     items.sort((a, b) => (a.st === 'done') - (b.st === 'done') || (b.date > a.date ? 1 : b.date < a.date ? -1 : (b.id > a.id ? 1 : -1)));
     if (!items.length) { box.innerHTML = '<p class="lempty">' + esc(t.logEmpty) + '</p>'; return; }
@@ -937,6 +961,156 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       }
       box.append(el);
     });
+  }
+
+
+  /* ---------- notes file, Word ---------- */
+  const u8 = new TextEncoder();
+  const CRCT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc32 = a => { let c = 0xFFFFFFFF; for (let i = 0; i < a.length; i++) c = CRCT[(c ^ a[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  function zipStore(files) {
+    const parts = [], cen = []; let off = 0;
+    const d = new Date(), dd = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate(), tt = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+    files.forEach(f => {
+      const nm = u8.encode(f.name), data = typeof f.data === 'string' ? u8.encode(f.data) : f.data, crc = crc32(data);
+      const h = new DataView(new ArrayBuffer(30));
+      h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(10, tt, true); h.setUint16(12, dd, true);
+      h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, nm.length, true);
+      parts.push(new Uint8Array(h.buffer), nm, data);
+      const c = new DataView(new ArrayBuffer(46));
+      c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(12, tt, true); c.setUint16(14, dd, true);
+      c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+      cen.push(new Uint8Array(c.buffer), nm);
+      off += 30 + nm.length + data.length;
+    });
+    const cs = cen.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  }
+  async function zipRead(buf, want) {
+    const a = new Uint8Array(buf), v = new DataView(buf), td = new TextDecoder();
+    let e = -1;
+    for (let i = a.length - 22; i >= Math.max(0, a.length - 65557); i--) if (v.getUint32(i, true) === 0x06054b50) { e = i; break; }
+    if (e < 0) throw new Error('zip');
+    let p = v.getUint32(e + 16, true);
+    for (let k = 0, n = v.getUint16(e + 10, true); k < n; k++) {
+      const m = v.getUint16(p + 10, true), cs = v.getUint32(p + 20, true), nl = v.getUint16(p + 28, true), xl = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true), lo = v.getUint32(p + 42, true);
+      if (td.decode(a.subarray(p + 46, p + 46 + nl)) === want) {
+        const ds = lo + 30 + v.getUint16(lo + 26, true) + v.getUint16(lo + 28, true), raw = a.subarray(ds, ds + cs);
+        if (m === 0) return td.decode(raw);
+        if (m === 8) return await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+        throw new Error('method');
+      }
+      p += 46 + nl + xl + cl;
+    }
+    throw new Error('missing');
+  }
+  const xe = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const HAS_AR = /[؀-ۿ]/;
+  function wRun(txt, o) {
+    o = o || {};
+    const pr = '<w:rPr><w:rFonts w:ascii="Century Gothic" w:hAnsi="Century Gothic" w:eastAsia="Century Gothic" w:cs="Arial"/>' + (o.b ? '<w:b/><w:bCs/>' : '') +
+      '<w:color w:val="' + (o.c || '1D1D1B') + '"/><w:sz w:val="' + (o.sz || 18) + '"/><w:szCs w:val="' + (o.sz || 18) + '"/>' + (HAS_AR.test(txt) ? '<w:rtl/>' : '') + '</w:rPr>';
+    return '<w:r>' + pr + '<w:t xml:space="preserve">' + xe(txt) + '</w:t></w:r>';
+  }
+  function wRuns(txt, o) {
+    o = o || {};
+    return String(txt == null ? '' : txt).split('\n').map((line, i) => (i ? '<w:r><w:br/></w:r>' : '') +
+      (o.nb ? line.split(/(\d[\d,.]*%?(?:\s?[–\-\/]\s?\d[\d,.]*%?)*)/).filter(Boolean).map(seg => !/^\d/.test(seg) ? wRun(seg, o) : ltrIn(HAS_AR.test(line) && /\d\s?[–\-\/]\s?\d/.test(seg), wRun(seg, Object.assign({}, o, { b: true })))).join('') : (line ? wRun(line, o) : ''))).join('');
+  }
+  const MONTHS = { ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    it: ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'] };
+  const longDate = d => d.getDate() + ' ' + MONTHS[L][d.getMonth()] + ' ' + d.getFullYear();
+  const ltrIn = (on, r) => on ? '<w:dir w:val="ltr">' + r + '</w:dir>' : r;
+  const wPara = (inner, o) => { o = o || {}; return '<w:p><w:pPr>' + (L === 'ar' ? '<w:bidi/>' : '') + '<w:spacing w:before="' + (o.bf || 0) + '" w:after="' + (o.af || 0) + '"/>' + (o.jc ? '<w:jc w:val="' + o.jc + '"/>' : '') + '</w:pPr>' + inner + '</w:p>'; };
+  const deckOrder = id => { const i = MAN.decks.findIndex(x => x.id === id); return i < 0 ? 99 : i; };
+  function notesDoc(list) {
+    const t = B[L], ar = L === 'ar', pub = MAN.log || [];
+    const W = [470, 2200, 1250, 1350, 1750, 1000, 1900, 0, 1300, 1250]; W[7] = 15704 - W.reduce((a, b) => a + b, 0);
+    const bd = c => '<w:' + c + ' w:val="single" w:sz="4" w:space="0" w:color="9DB3CC"/>';
+    const cell = (w, inner, fill) => '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + fill + '"/>' : '') + '<w:vAlign w:val="center"/></w:tcPr>' + wPara(inner) + '</w:tc>';
+    const head = '<w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>' + t.docCols.map((h, i) => cell(W[i], wRuns(h, { b: true, c: '003A79', sz: 18 }), 'BFCEDE')).join('') + '</w:tr>';
+    const rows = list.map((r, k) => {
+      const d = MAN.decks.find(x => x.id === r.deck), p = pub.find(x => x.id === r.id);
+      const deckL = d ? d.name[L] : (r.dl || ''), sl = d ? t.bdSlide.replace('{i}', r.slide).replace('{n}', d.slides.length) : (r.sl || '');
+      const title = d && MAN.notes[d.set][L][r.slide - 1] ? MAN.notes[d.set][L][r.slide - 1][0] : (r.title || '');
+      const st = p && p.status === 'done' ? t.stDone : t.stRev;
+      const vals = [[String(k + 1), { b: true }], [r.id], [ymd(new Date(r.ts))], [r.by || ''], [deckL], [sl, { nb: true }], [title, { nb: true }], [r.text, { nb: true }], [st, { b: true, c: p && p.status === 'done' ? '006C24' : 'EC6400' }], [d ? r.deck + '/' + r.slide : (r.ref || '')]];
+      return '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + vals.map((v, i) => cell(W[i], wRuns(v[0], v[1]), k % 2 ? 'F2F5F9' : '')).join('') + '</w:tr>';
+    }).join('');
+    const tbl = '<w:tbl><w:tblPr>' + (ar ? '<w:bidiVisual/>' : '') + '<w:tblW w:w="15704" w:type="dxa"/><w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map(bd).join('') +
+      '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="50" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
+      W.map(w => '<w:gridCol w:w="' + w + '"/>').join('') + '</w:tblGrid>' + head + rows + '</w:tbl>';
+    const revs = [...new Set(list.map(r => (r.by || '').trim()).filter(Boolean))];
+    const logo = MAN.logo ? '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="1463040" cy="433280"/><wp:docPr id="1" name="ALEXBANK"/>' +
+      '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<pic:nvPicPr><pic:cNvPr id="1" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="1463040" cy="433280"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>' : '';
+    const sep = wRun(' · ', { c: '595959', sz: 18 });
+    const meta = wRun(t.docDate + ': ', { c: '595959', sz: 18 }) + wRuns(longDate(new Date()), { nb: true, c: '595959', sz: 18 }) + sep +
+      wRun(t.docCount + ': ', { c: '595959', sz: 18 }) + wRun(String(list.length), { b: true, c: '595959', sz: 18 }) + sep + wRun(t.docClass, { b: true, c: 'EC6400', sz: 18 });
+    const body = wPara(logo, { af: 120 }) + wPara(wRuns(t.docTitle, { b: true, c: '003A79', sz: 32 }), { af: 40 }) +
+      wPara(wRuns(MAN.intro[L].title, { b: true, c: '595959', sz: 22 }), { af: 60 }) + wPara(meta, { af: revs.length ? 40 : 160 }) +
+      (revs.length ? wPara(wRun(t.docRev + ': ', { c: '595959', sz: 18 }) + wRun(revs.join(' · '), { b: true, c: '595959', sz: 18 }), { af: 160 }) : '') + tbl +
+      '<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="680" w:right="567" w:bottom="680" w:left="567" w:header="360" w:footer="360" w:gutter="0"/>' + (ar ? '<w:bidi/>' : '') + '</w:sectPr>';
+    const docx = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>' + body + '</w:body></w:document>';
+    const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Century Gothic" w:hAnsi="Century Gothic" w:eastAsia="Century Gothic" w:cs="Arial"/><w:sz w:val="18"/><w:szCs w:val="18"/><w:lang w:val="' + ({ ar: 'ar-EG', en: 'en-US', it: 'it-IT' }[L]) + '" w:bidi="ar-EG"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style><w:style w:type="table" w:default="1" w:styleId="TableNormal"><w:name w:val="Normal Table"/><w:uiPriority w:val="99"/><w:semiHidden/><w:tblPr><w:tblInd w:w="0" w:type="dxa"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="108" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="108" w:type="dxa"/></w:tblCellMar></w:tblPr></w:style></w:styles>';
+    const files = [
+      { name: '[Content_Types].xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>' },
+      { name: '_rels/.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>' },
+      { name: 'docProps/core.xml', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>' + xe(t.docTitle) + '</dc:title><dc:creator>ALEXBANK</dc:creator></cp:coreProperties>' },
+      { name: 'word/document.xml', data: docx },
+      { name: 'word/styles.xml', data: styles },
+      { name: 'word/_rels/document.xml.rels', data: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' + (MAN.logo ? '<Relationship Id="rIdLogo" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/logo.png"/>' : '') + '</Relationships>' }
+    ];
+    if (MAN.logo) files.push({ name: 'word/media/logo.png', data: Uint8Array.from(atob(MAN.logo), ch => ch.charCodeAt(0)) });
+    return zipStore(files);
+  }
+  const sortNotes = a => a.slice().sort((x, y) => deckOrder(x.deck) - deckOrder(y.deck) || (x.slide || 0) - (y.slide || 0) || x.ts - y.ts);
+  function saveBlob(blob, name) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.hidden = true;
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
+  const fmsg = (el, s, rep) => { el.innerHTML = esc(s || '').replace(/\{(\w+)\}/g, (m, k) => rep && k in rep ? '<b class="nb" dir="ltr">' + esc(rep[k]) + '</b>' : m); };
+  function downloadNotes(merged, el) {
+    if (!MAN) return;
+    const list = loadReq();
+    if (!list.length) { fmsg(el, B[L].logEmpty); return list; }
+    saveBlob(notesDoc(sortNotes(list)), 'Board_Notes_' + (merged ? 'All_' : '') + ymd(new Date()) + '.docx');
+    if (!merged) fmsg(el, B[L].docDone, { n: list.length });
+    return list;
+  }
+  function readNotes(xml, src) {
+    const NS = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', doc = new DOMParser().parseFromString(xml, 'application/xml'), out = [];
+    const txt = el => [...el.getElementsByTagNameNS(NS, 'p')].map(p => [...p.getElementsByTagNameNS(NS, '*')].map(n => n.localName === 't' ? n.textContent : n.localName === 'br' || n.localName === 'cr' ? '\n' : n.localName === 'tab' ? ' ' : '').join('')).join('\n').trim();
+    [...doc.getElementsByTagNameNS(NS, 'tr')].forEach((tr, i) => {
+      const tc = [...tr.children].filter(c => c.localName === 'tc');
+      if (tc.length !== 10 || tr.getElementsByTagNameNS(NS, 'tblHeader').length) return;
+      const c = tc.map(txt), text = c[7];
+      if (!text) return;
+      const m = /^([a-z0-9_]+)\/(\d+)$/.exec(c[9]), d = m && MAN.decks.find(x => x.id === m[1]), sl = m ? +m[2] : 0;
+      const ts = Date.parse(c[2]);
+      out.push({ id: c[1] || 'BR-IMP-' + src + '-' + (i + 1), ts: isNaN(ts) ? Date.now() : ts + 12 * 3600e3, by: c[3], text: text, lang: L,
+        deck: d && sl >= 1 && sl <= d.slides.length ? d.id : '', slide: d ? sl : 0, n: d ? d.slides.length : 0, title: c[6], dl: c[4], sl: c[5], ref: c[9], imp: 1 });
+    });
+    return out;
+  }
+  async function mergeNotes(files) {
+    const el = $('bd-doc-msg'), t = B[L], all = loadReq(), bad = [];
+    let added = 0, ok = 0;
+    for (const f of files) {
+      try {
+        const got = readNotes(await zipRead(await f.arrayBuffer(), 'word/document.xml'), ok + bad.length + 1);
+        got.forEach(n => { if (!all.some(x => x.id === n.id)) { all.push(n); added++; } });
+        ok++;
+      } catch (e) { bad.push(f.name); }
+    }
+    saveReq(all); renderLog();
+    if (ok) downloadNotes(true, el);
+    const msg = ok ? t.docMerged : '', rep = { n: added, f: ok, t: all.length };
+    fmsg(el, msg + (bad.length ? (msg ? ' ' : '') + t.docBad.replace('{name}', bad.join(L === 'ar' ? '، ' : ', ')) : ''), rep);
   }
 
   /* ---------- calculator ---------- */
