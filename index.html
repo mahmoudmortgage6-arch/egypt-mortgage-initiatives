@@ -329,6 +329,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
                 <span class="cnt" id="bd-cnt"></span>
                 <div class="vb">
                   <button class="vbtn reqbtn" type="button" id="bd-req-open" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span data-b="rqOpen">طلب تعديل على هذه الشريحة</span></button>
+                  <button class="vbtn" type="button" id="bd-dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span id="bd-dl-t" data-b="dlPpt">تنزيل العرض كما هو</span></button>
                   <button class="vbtn only-full" type="button" id="bd-notes" data-b="bdNotes">الشرح</button>
                   <button class="vbtn gold" type="button" id="bd-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="bd-full-t"></span></button>
                 </div>
@@ -530,6 +531,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPh: 'الرقم السري', bdOpen: 'فتح', bdBusy: 'جارٍ فك التشفير', bdWrong: 'الرقم السري غير صحيح',
       bdNet: 'تعذر تحميل المحتوى، حاول مرة أخرى', bdSecure: 'المتصفح لا يدعم فك التشفير على هذا الاتصال',
       bdSlide: 'الشريحة {i} من {n}', bdMean: 'المقصود من الشريحة', bdWhy: 'الأهمية لمحفظة بنك الإسكندرية',
+      dlPpt: 'تنزيل العرض كما هو', dlBusy: 'جارٍ تجهيز الملف…', dlErr: 'تعذر التنزيل، أعد المحاولة',
       bdPrev: 'الشريحة السابقة', bdNext: 'الشريحة التالية', bdFull: 'عرض بملء الشاشة', bdExit: 'خروج من ملء الشاشة',
       bdNotes: 'الشرح', bdLock: 'إغلاق القسم', bdTabShow: 'العرض', bdTabCalc: 'الحاسبة', bdDecks: 'اختر العرض',
       bdKeys: 'للتنقل استخدم الأسهم أو مفتاح المسافة، أو اسحب الشريحة على الموبايل.',
@@ -569,6 +571,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPh: 'Password', bdOpen: 'Open', bdBusy: 'Decrypting', bdWrong: 'Incorrect password',
       bdNet: 'Could not load the content. Please try again.', bdSecure: 'This browser cannot decrypt on this connection.',
       bdSlide: 'Slide {i} of {n}', bdMean: 'What the slide means', bdWhy: 'Why it matters for the AlexBank portfolio',
+      dlPpt: 'Download presentation as is', dlBusy: 'Preparing file…', dlErr: 'Download failed, try again',
       bdPrev: 'Previous slide', bdNext: 'Next slide', bdFull: 'Present full screen', bdExit: 'Exit full screen',
       bdNotes: 'Notes', bdLock: 'Lock section', bdTabShow: 'Presentation', bdTabCalc: 'Calculator', bdDecks: 'Choose a presentation',
       bdKeys: 'Use the arrow keys or the space bar, or swipe the slide on mobile.',
@@ -608,6 +611,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPh: 'Password', bdOpen: 'Apri', bdBusy: 'Decifratura in corso', bdWrong: 'Password non corretta',
       bdNet: 'Impossibile caricare i contenuti. Riprova.', bdSecure: 'Questo browser non può decifrare su questa connessione.',
       bdSlide: 'Slide {i} di {n}', bdMean: 'Cosa significa la slide', bdWhy: 'Perché conta per il portafoglio di AlexBank',
+      dlPpt: 'Scarica la presentazione così com\'è', dlBusy: 'Preparazione del file…', dlErr: 'Download non riuscito, riprova',
       bdPrev: 'Slide precedente', bdNext: 'Slide successiva', bdFull: 'Presenta a schermo intero', bdExit: 'Esci dallo schermo intero',
       bdNotes: 'Note', bdLock: 'Blocca la sezione', bdTabShow: 'Presentazione', bdTabCalc: 'Calcolatore', bdDecks: 'Scegli la presentazione',
       bdKeys: 'Usa le frecce o la barra spaziatrice, oppure scorri la slide sul telefono.',
@@ -849,6 +853,15 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     fullLabel();
   }
   $('bd-full').addEventListener('click', () => setFull(!viewer.classList.contains('full')));
+  $('bd-dl').addEventListener('click', async () => {
+    const d = D(), b = $('bd-dl'), t = $('bd-dl-t');
+    if (!d || !d.file || b.disabled) return;
+    b.disabled = true; t.textContent = B[L].dlBusy;
+    let ok = true;
+    try { saveBlob(new Blob([await bin(d.file.f)], { type: 'application/vnd.openxmlformats-officedocument.presentationml.presentation' }), d.src); }
+    catch (e) { ok = false; t.textContent = B[L].dlErr; }
+    setTimeout(() => { b.disabled = false; t.textContent = B[L].dlPpt; }, ok ? 1200 : 3000);
+  });
   $('bd-notes').addEventListener('click', () => viewer.classList.toggle('nonotes'));
   ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => {
     if (!(document.fullscreenElement || document.webkitFullscreenElement) && viewer.classList.contains('full')) setFull(false);
