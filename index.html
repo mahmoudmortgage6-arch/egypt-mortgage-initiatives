@@ -192,6 +192,54 @@ body.noscroll{overflow:hidden}
 .reqbtn[aria-expanded=true]{border-color:var(--gold);color:var(--gold2)}
 .viewer.full .reqbox{max-height:40vh;overflow:auto}
 .logw{margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+.lgw{margin-top:44px;padding-top:30px;border-top:1px solid var(--line);scroll-margin-top:84px}
+.lgw h3{margin:0;font-size:clamp(22px,3vw,28px);font-weight:800}
+.lg-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.lg-sub{margin:4px 0 14px;color:var(--gold2);font-weight:700;font-size:15px}
+.lg-act{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.lg-act .vbtn svg,#lg-load svg{width:18px;height:18px;flex:none}
+.frame .lg-veil{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(160deg,#16335a,#0b1f38)}
+.lg-veil[hidden]{display:none}
+.lg-gov{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:rgba(201,162,39,.12);border:1px solid rgba(227,197,101,.45);font-size:15.5px}
+.lg-h{margin:30px 0 12px;font-size:20px;font-weight:800;color:var(--gold2)}
+.lg-src{display:grid;gap:12px}
+.lg-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.lg-card .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lg-card h5{margin:0;font-size:16.5px;font-weight:800}
+.lg-tbtn{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid rgba(227,197,101,.6);background:rgba(201,162,39,.16);color:var(--gold2);font:700 14px "Cairo",sans-serif;cursor:pointer;direction:ltr;font-variant-numeric:tabular-nums}
+.lg-card blockquote{margin:10px 0 8px;padding:0 0 0 12px;border-left:3px solid var(--gold);font:italic 15.5px/1.7 system-ui,sans-serif;text-align:left}
+.lg-card .ck{margin:0 0 4px;color:var(--muted);font-size:14.5px}
+.lg-card .ck b{color:var(--gold2)}
+.lg-card .ck.en{text-align:left;margin-bottom:8px}
+.lg-plink{border:0;background:none;padding:0 2px;color:var(--gold2);font:700 14.5px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.lg-doc{background:#f7f9fc;color:#1d1d1b;border-radius:18px;padding:clamp(16px,3vw,34px);font:15px/1.65 "Century Gothic","Avenir Next",system-ui,sans-serif;text-align:left}
+.lg-doc h3.lg-h1{margin:30px 0 10px;padding-bottom:6px;border-bottom:2px solid #003a79;color:#003a79;font-size:21px;font-weight:800;scroll-margin-top:90px}
+.lg-doc h3.lg-h1:first-child{margin-top:0}
+.lg-doc h4{margin:20px 0 8px;color:#003a79;font-size:17px;font-weight:800}
+.lg-doc p{margin:0 0 10px}
+.lg-doc ul{margin:0 0 12px;padding-left:22px}
+.lg-doc li{margin:0 0 6px}
+.lg-tw{overflow:auto;margin:0 0 16px;border:1px solid #9db3cc;border-radius:10px;background:#fff}
+.lg-doc table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+.lg-doc th{background:#bfcede;color:#003a79;text-align:left;padding:8px 10px;font-weight:800;vertical-align:bottom}
+.lg-doc td{padding:7px 10px;border-top:1px solid #d5dfeb;vertical-align:top}
+.lg-doc tr:nth-child(even) td{background:#f3f6fa}
+.lg-doc td.k{font-weight:700}
+.lg-doc td p{margin:0 0 4px}
+.lg-doc td ul{margin:0;padding-left:16px}
+.lg-note{margin:0 0 16px;padding:12px 16px;border-radius:10px;background:#faefbf;border:1px solid #e6d27a}
+.lg-note.fund{background:#bfdaca;border-color:#8fbfa3}
+.lg-note p{margin:0 0 4px}
+.lg-note ul{margin:4px 0 0}
+.lg-doc figure{margin:0 0 16px}
+.lg-doc figure img{width:100%;min-height:60px;border-radius:10px;border:1px solid #9db3cc;display:block;background:#e9eef5}
+.lg-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-2px 0 14px}
+.lg-chips span{font-size:12.5px;font-weight:800;color:#595959;text-transform:uppercase;letter-spacing:.04em}
+.lg-chips button{min-height:34px;padding:3px 12px;border-radius:999px;border:1px solid #003a79;background:#fff;color:#003a79;font:700 13px system-ui,sans-serif;cursor:pointer}
+.lg-chips button:hover,.lg-chips button:focus-visible{background:#003a79;color:#fff}
+#board.lgmode #bd-show,#board.lgmode #bd-calc,#board.lgmode #bd-logw,#board.lgmode .subnav{display:none}
+#board.lgmode .lgw{margin-top:8px;padding-top:0;border-top:0}
+@media(max-width:640px){.lg-act .vbtn{flex:1 1 100%;justify-content:center}}
 .logw h3{margin:0;font-size:clamp(22px,3vw,28px);font-weight:800}
 .logact{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
 #bd-doc-msg{margin:0 0 12px}
@@ -311,6 +359,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
             <button class="vbtn" type="button" id="bd-go-show" data-b="bdTabShow">العرض</button>
             <button class="vbtn" type="button" id="bd-go-calc" data-b="bdTabCalc">الحاسبة</button>
             <button class="vbtn" type="button" id="bd-go-log" data-b="bdTabLog">السجل</button>
+            <button class="vbtn gold" type="button" id="bd-go-legal" data-b="lgTab">الإجراءات القانونية</button>
           </div>
           <button class="vbtn" type="button" id="bd-relock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-b="bdLock">إغلاق القسم</span></button>
         </div>
@@ -380,6 +429,37 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
           <div class="tblw"><table class="ct" id="c-annual"></table></div>
           <details class="sched"><summary data-b="schedT">عرض جدول الأقساط الشهري</summary><div class="tblw"><table class="ct" id="c-sched"></table></div></details>
           <p class="cnote" data-b="cNote"></p>
+        </div>
+        <div class="lgw" id="bd-legal">
+          <div class="lg-head">
+            <div>
+              <h3 data-b="lgH">الإجراءات القانونية</h3>
+              <p class="lg-sub" lang="en" dir="ltr">Legal Procedures by Location and Unit Type · Annex to the CRGC submission · v1.0</p>
+            </div>
+            <button class="vbtn" type="button" id="bd-legal-all" data-b="lgAll" hidden>عرض قسم مجلس الإدارة كاملاً</button>
+          </div>
+          <p class="lead" data-b="lgLead"></p>
+          <div class="lg-act">
+            <button class="vbtn gold" type="button" id="lg-docx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span data-b="lgWord">تنزيل الدليل Word</span></button>
+            <button class="vbtn" type="button" id="lg-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span data-b="lgPdf">تنزيل الدليل PDF</span></button>
+            <button class="vbtn" type="button" id="lg-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1l-1.4 1.4"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.4-1.4"/></svg><span data-b="lgCopy">نسخ رابط الملحق</span></button>
+          </div>
+          <p class="reqmsg" id="lg-msg" aria-live="polite"></p>
+          <div class="stage">
+            <div>
+              <div class="frame"><video id="lg-v" controls playsinline preload="none"></video><div class="lg-veil" id="lg-veil"><button class="vbtn gold" type="button" id="lg-load"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span id="lg-veil-t" data-b="lgPlay">تشغيل فيديو المقدمة</span></button></div></div>
+              <div class="meta"><span data-b="lgVidL">فيديو المقدمة بالإنجليزية</span><span><b id="lg-dur"></b></span></div>
+            </div>
+            <aside class="chap" aria-labelledby="lg-chap-t">
+              <h3 id="lg-chap-t" data-b="lgChap">فصول الفيديو</h3>
+              <ol id="lg-chaps"></ol>
+            </aside>
+          </div>
+          <p class="lg-gov" data-b="lgGov"></p>
+          <h4 class="lg-h" data-b="lgSrcH">المصادر الصوتية</h4>
+          <div class="lg-src" id="lg-src"></div>
+          <h4 class="lg-h" data-b="lgGuideH">الدليل كاملاً</h4>
+          <div class="lg-doc" id="lg-doc" lang="en" dir="ltr"></div>
         </div>
       </div>
     </div>
@@ -527,11 +607,20 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
 {
   const B = {
     ar: { bdLink: 'مجلس الإدارة', bdEyebrow: 'قسم خاص ومحمي', bdH: 'عرض مجلس الإدارة',
-      bdLead: 'العروض التقديمية الأربعة مع شرح كل شريحة بالعربية والإنجليزية والإيطالية، وحاسبة القسط التفاعلية. المحتوى مشفّر ولا يُفتح إلا بالرقم السري.',
+      bdLead: 'العروض التقديمية مع شرح كل شريحة بالعربية والإنجليزية والإيطالية، وحاسبة القسط التفاعلية، ودليل الإجراءات القانونية. المحتوى مشفّر ولا يُفتح إلا بالرقم السري.',
       bdPh: 'الرقم السري', bdOpen: 'فتح', bdBusy: 'جارٍ فك التشفير', bdWrong: 'الرقم السري غير صحيح',
       bdNet: 'تعذر تحميل المحتوى، حاول مرة أخرى', bdSecure: 'المتصفح لا يدعم فك التشفير على هذا الاتصال',
       bdSlide: 'الشريحة {i} من {n}', bdMean: 'المقصود من الشريحة', bdWhy: 'الأهمية لمحفظة بنك الإسكندرية',
       dlPpt: 'تنزيل العرض كما هو', dlBusy: 'جارٍ تجهيز الملف…', dlErr: 'تعذر التنزيل، أعد المحاولة',
+      lgTab: 'الإجراءات القانونية', lgH: 'الإجراءات القانونية',
+      lgLock: 'دليل الإجراءات القانونية حسب الموقع ونوع الوحدة، ملحق لعرض لجنة CRGC. يفتح بنفس الرقم السري لقسم مجلس الإدارة.',
+      lgLead: 'الدليل الكامل للإجراءات القانونية لكل نوع وحدة مع فيديو المقدمة. كل جزء في الدليل عليه مصدر صوتي يشغّل الفيديو من اللحظة التي يُذكر فيها، وكل فصل في الفيديو مكتوب نصه ومطابق بالدليل.',
+      lgWord: 'تنزيل الدليل Word', lgPdf: 'تنزيل الدليل PDF', lgCopy: 'نسخ رابط الملحق', lgCopied: 'تم نسخ رابط الملحق.',
+      lgPlay: 'تشغيل فيديو المقدمة', lgBusy: 'جارٍ تجهيز الفيديو…', lgErr: 'تعذر تحميل الملف، أعد المحاولة.',
+      lgVidL: 'فيديو المقدمة بالإنجليزية', lgChap: 'فصول الفيديو',
+      lgGov: 'الفيديو يغطي منتج B والتنفيذ، ووحدات الصندوق منتج A في الجزء 8 من الدليل. عند أي اختلاف بين الفيديو والدليل يُعتمد الدليل الإصدار 1.0.',
+      lgSrcH: 'المصادر الصوتية: نص كل فصل ومطابقته بالدليل', lgCheck: 'المطابقة', lgSee: 'في الدليل', lgGuideH: 'الدليل كاملاً',
+      lgAll: 'عرض قسم مجلس الإدارة كاملاً',
       bdPrev: 'الشريحة السابقة', bdNext: 'الشريحة التالية', bdFull: 'عرض بملء الشاشة', bdExit: 'خروج من ملء الشاشة',
       bdNotes: 'الشرح', bdLock: 'إغلاق القسم', bdTabShow: 'العرض', bdTabCalc: 'الحاسبة', bdDecks: 'اختر العرض',
       bdKeys: 'للتنقل استخدم الأسهم أو مفتاح المسافة، أو اسحب الشريحة على الموبايل.',
@@ -567,11 +656,20 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       within: 'ضمن الحد', above: 'يتجاوز الحد',
       sh: ['رقم القسط', 'تاريخ الاستحقاق', 'السنة', 'رصيد أول المدة', 'القسط الشهري', 'الفائدة', 'الأصل المسدد', 'رصيد آخر المدة'] },
     en: { bdLink: 'Board', bdEyebrow: 'Private, protected section', bdH: 'Board of Directors briefing',
-      bdLead: 'The four presentations with every slide explained in Arabic, English and Italian, plus the interactive installment calculator. The content is encrypted and opens only with the password.',
+      bdLead: 'The presentations with every slide explained in Arabic, English and Italian, the interactive installment calculator and the Legal Procedures guide. The content is encrypted and opens only with the password.',
       bdPh: 'Password', bdOpen: 'Open', bdBusy: 'Decrypting', bdWrong: 'Incorrect password',
       bdNet: 'Could not load the content. Please try again.', bdSecure: 'This browser cannot decrypt on this connection.',
       bdSlide: 'Slide {i} of {n}', bdMean: 'What the slide means', bdWhy: 'Why it matters for the AlexBank portfolio',
       dlPpt: 'Download presentation as is', dlBusy: 'Preparing file…', dlErr: 'Download failed, try again',
+      lgTab: 'Legal Procedures', lgH: 'Legal Procedures',
+      lgLock: 'Legal Procedures by Location and Unit Type, an annex to the CRGC submission. It opens with the same password as the Board section.',
+      lgLead: 'The full legal procedures guide for every unit type, with the introductory video. Every part of the guide carries an audio source that plays the video from the moment it is said, and every chapter of the video is transcribed and checked against the guide.',
+      lgWord: 'Download guide, Word', lgPdf: 'Download guide, PDF', lgCopy: 'Copy annex link', lgCopied: 'Annex link copied.',
+      lgPlay: 'Play the introductory video', lgBusy: 'Preparing the video…', lgErr: 'Could not load the file, try again.',
+      lgVidL: 'Introductory video, English', lgChap: 'Video chapters',
+      lgGov: 'The video covers Product B and enforcement; Product A Fund units are in Part 8 of the guide. Where the video and the guide differ, the guide, version 1.0, governs.',
+      lgSrcH: 'Audio sources: what each chapter says, checked against the guide', lgCheck: 'Check', lgSee: 'In the guide', lgGuideH: 'The full guide',
+      lgAll: 'Open the full Board section',
       bdPrev: 'Previous slide', bdNext: 'Next slide', bdFull: 'Present full screen', bdExit: 'Exit full screen',
       bdNotes: 'Notes', bdLock: 'Lock section', bdTabShow: 'Presentation', bdTabCalc: 'Calculator', bdDecks: 'Choose a presentation',
       bdKeys: 'Use the arrow keys or the space bar, or swipe the slide on mobile.',
@@ -607,11 +705,20 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       within: 'Within limit', above: 'Above limit',
       sh: ['No.', 'Due date', 'Year', 'Opening balance', 'Installment', 'Interest', 'Principal', 'Closing balance'] },
     it: { bdLink: 'Consiglio', bdEyebrow: 'Sezione riservata e protetta', bdH: 'Presentazione al Consiglio di Amministrazione',
-      bdLead: 'Le quattro presentazioni con ogni slide spiegata in arabo, inglese e italiano, e il calcolatore interattivo delle rate. I contenuti sono cifrati e si aprono solo con la password.',
+      bdLead: 'Le presentazioni con ogni slide spiegata in arabo, inglese e italiano, il calcolatore interattivo delle rate e la guida alle procedure legali. I contenuti sono cifrati e si aprono solo con la password.',
       bdPh: 'Password', bdOpen: 'Apri', bdBusy: 'Decifratura in corso', bdWrong: 'Password non corretta',
       bdNet: 'Impossibile caricare i contenuti. Riprova.', bdSecure: 'Questo browser non può decifrare su questa connessione.',
       bdSlide: 'Slide {i} di {n}', bdMean: 'Cosa significa la slide', bdWhy: 'Perché conta per il portafoglio di AlexBank',
       dlPpt: 'Scarica la presentazione così com\'è', dlBusy: 'Preparazione del file…', dlErr: 'Download non riuscito, riprova',
+      lgTab: 'Procedure legali', lgH: 'Procedure legali',
+      lgLock: 'Procedure legali per luogo e tipo di unità, allegato alla presentazione al CRGC. Si apre con la stessa password della sezione del Consiglio.',
+      lgLead: 'La guida completa alle procedure legali per ogni tipo di unità, con il video introduttivo. Ogni parte della guida ha una fonte audio che avvia il video dal momento in cui se ne parla, e ogni capitolo del video è trascritto e verificato con la guida.',
+      lgWord: 'Scarica la guida, Word', lgPdf: 'Scarica la guida, PDF', lgCopy: 'Copia il link dell\'allegato', lgCopied: 'Link dell\'allegato copiato.',
+      lgPlay: 'Riproduci il video introduttivo', lgBusy: 'Preparazione del video…', lgErr: 'Impossibile caricare il file, riprova.',
+      lgVidL: 'Video introduttivo, in inglese', lgChap: 'Capitoli del video',
+      lgGov: 'Il video tratta il Prodotto B e l\'esecuzione forzata; le unità del Fondo, Prodotto A, sono nella Parte 8 della guida. In caso di differenze tra video e guida prevale la guida, versione 1.0.',
+      lgSrcH: 'Fonti audio: cosa dice ogni capitolo, verificato con la guida', lgCheck: 'Verifica', lgSee: 'Nella guida', lgGuideH: 'La guida completa',
+      lgAll: 'Apri l\'intera sezione del Consiglio',
       bdPrev: 'Slide precedente', bdNext: 'Slide successiva', bdFull: 'Presenta a schermo intero', bdExit: 'Esci dallo schermo intero',
       bdNotes: 'Note', bdLock: 'Blocca la sezione', bdTabShow: 'Presentazione', bdTabCalc: 'Calcolatore', bdDecks: 'Scegli la presentazione',
       bdKeys: 'Usa le frecce o la barra spaziatrice, oppure scorri la slide sul telefono.',
@@ -684,7 +791,8 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     $('bd-decks').setAttribute('aria-label', t.bdDecks);
         fullLabel();
     $('bd-req-tx').placeholder = t.rqPh;
-    if (MAN) { renderPitch(); renderDecks(); renderNote(); renderLog(); }
+    if (MAN) { renderPitch(); renderDecks(); renderNote(); renderLog(); renderLegal(); }
+    lgHead();
     calcLabels(); calcRun();
   }
 
@@ -712,7 +820,8 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     $('bd-lock').hidden = true; $('bd-app').hidden = false;
     document.querySelector('#bd-link .shackle').setAttribute('d', 'M8 11V7a4 4 0 0 1 7.6-1.6');
     deck = Math.max(0, pickDeck('cbe', L)); idx = 0;
-    renderPitch(); renderDecks(); loadDeck(); renderLog();
+    renderPitch(); renderDecks(); loadDeck(); renderLog(); renderLegal();
+    if (lgOn()) setTimeout(() => $('bd-legal').scrollIntoView({ block: 'start' }), 80);
   }
   function lock() {
     setFull(false);
@@ -723,6 +832,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     $('bd-app').hidden = true; $('bd-lock').hidden = false; msg('');
     $('bd-req-box').hidden = true; $('bd-req-open').setAttribute('aria-expanded', 'false'); $('bd-req-msg').textContent = ''; $('bd-log').innerHTML = '';
     document.querySelector('#bd-link .shackle').setAttribute('d', 'M8 11V7a4 4 0 0 1 8 0v4');
+    lgClear();
     $('board').scrollIntoView({ block: 'start' });
   }
   $('bd-relock').addEventListener('click', lock);
@@ -1125,6 +1235,102 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     const msg = ok ? t.docMerged : '', rep = { n: added, f: ok, t: all.length };
     fmsg(el, msg + (bad.length ? (msg ? ' ' : '') + t.docBad.replace('{name}', bad.join(L === 'ar' ? '، ' : ', ')) : ''), rep);
   }
+
+
+  /* ---------- legal procedures ---------- */
+  let lgURL = null, lgTok = 0;
+  const lgOn = () => location.hash === '#legal';
+  const fmtT = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  const partId = p => 'lg-' + p.toLowerCase().replace(' ', '');
+  function lgHead() {
+    const on = lgOn(), t = B[L];
+    $('board').classList.toggle('lgmode', on);
+    $('bd-h').textContent = on ? t.lgH : t.bdH;
+    document.querySelector('#board .lead[data-b="bdLead"]').textContent = on ? t.lgLock : t.bdLead;
+    $('bd-legal-all').hidden = !on;
+  }
+  function renderLegal() {
+    const lg = MAN && MAN.legal;
+    if (!lg) return;
+    const t = B[L], ch = lg.chapters;
+    $('lg-chaps').innerHTML = ch.map((c, i) => '<li><button type="button" data-i="' + i + '"><span class="t">' + fmtT(c.t) + '</span><span>' + esc(c.title[L]) + '</span></button></li>').join('');
+    $('lg-src').innerHTML = ch.filter(c => c.say).map(c => '<article class="lg-card"><div class="top"><button type="button" class="lg-tbtn" data-t="' + c.t + '">▶ ' + fmtT(c.t) + '</button><h5>' + esc(c.title[L]) + '</h5></div>' +
+      '<blockquote lang="en" dir="ltr">' + esc(c.say) + '</blockquote>' +
+      (c.check ? '<p class="ck"><b>' + esc(t.lgCheck) + '</b></p><p class="ck en" lang="en" dir="ltr">' + esc(c.check) + '</p>' : '') +
+      (c.parts.length ? '<p class="ck"><b>' + esc(t.lgSee) + ':</b> ' + c.parts.map(p => '<button type="button" class="lg-plink" lang="en" data-p="' + esc(p) + '">' + esc(p) + '</button>').join(' · ') + '</p>' : '') + '</article>').join('');
+    const doc = $('lg-doc');
+    if (!doc.dataset.v) {
+      doc.innerHTML = lg.html.replace(/<!--chips:([^>]+)-->/g, (m, part) => {
+        const hits = ch.filter(c => c.parts.includes(part));
+        return hits.length ? '<div class="lg-chips"><span>Audio source</span>' + hits.map(c => '<button type="button" data-t="' + c.t + '">▶ ' + fmtT(c.t) + ' · ' + esc(c.title.en) + '</button>').join('') + '</div>' : '';
+      });
+      doc.dataset.v = '1';
+      doc.querySelectorAll('img[data-lgimg]').forEach(im => { const f = lg.img[im.dataset.lgimg]; if (f) imgURL(f.f).then(u => { im.src = u; }).catch(() => {}); });
+    }
+  }
+  async function lgLoad() {
+    const lg = MAN && MAN.legal;
+    if (!lg) return false;
+    if (lgURL) return true;
+    const tok = ++lgTok;
+    $('lg-load').disabled = true; $('lg-veil-t').textContent = B[L].lgBusy;
+    try {
+      const b = await bin(lg.files.video.f);
+      if (tok !== lgTok) return false;
+      lgURL = URL.createObjectURL(new Blob([b], { type: 'video/mp4' }));
+      const v = $('lg-v'); v.src = lgURL; $('lg-veil').hidden = true;
+      await new Promise(r => { if (v.readyState >= 1) r(); else { v.addEventListener('loadedmetadata', r, { once: true }); v.addEventListener('error', r, { once: true }); } });
+      return true;
+    } catch (e) { $('lg-veil-t').textContent = B[L].lgErr; return false; }
+    finally { $('lg-load').disabled = false; }
+  }
+  async function lgSeek(t) {
+    if (!(await lgLoad())) return;
+    const v = $('lg-v'); v.currentTime = t; v.play().catch(() => {});
+    v.closest('.frame').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function lgClear() {
+    lgTok++;
+    const v = $('lg-v'); v.pause(); v.removeAttribute('src'); v.load();
+    if (lgURL) { URL.revokeObjectURL(lgURL); lgURL = null; }
+    $('lg-veil').hidden = false; $('lg-veil-t').textContent = B[L].lgPlay; $('lg-dur').textContent = '';
+    $('lg-chaps').innerHTML = ''; $('lg-src').innerHTML = ''; $('lg-doc').innerHTML = ''; delete $('lg-doc').dataset.v; $('lg-msg').textContent = '';
+  }
+  async function lgFile(k, btn) {
+    const f = MAN && MAN.legal && MAN.legal.files[k];
+    if (!f || btn.disabled) return;
+    btn.disabled = true;
+    try { saveBlob(new Blob([await bin(f.f)], { type: k === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), f.name); $('lg-msg').textContent = ''; }
+    catch (e) { $('lg-msg').textContent = B[L].lgErr; }
+    finally { btn.disabled = false; }
+  }
+  $('lg-load').addEventListener('click', async () => { if (await lgLoad()) $('lg-v').play().catch(() => {}); });
+  $('lg-chaps').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b && MAN) lgSeek(MAN.legal.chapters[+b.dataset.i].t); });
+  $('bd-legal').addEventListener('click', e => {
+    const b = e.target.closest('[data-t]');
+    if (b) { lgSeek(+b.dataset.t); return; }
+    const p = e.target.closest('[data-p]');
+    if (p) { const el = document.getElementById(partId(p.dataset.p)); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  });
+  $('lg-v').addEventListener('loadedmetadata', () => { $('lg-dur').textContent = fmtT($('lg-v').duration || 0); });
+  $('lg-v').addEventListener('timeupdate', () => {
+    if (!MAN) return;
+    const t = $('lg-v').currentTime, ch = MAN.legal.chapters;
+    let on = 0; ch.forEach((c, i) => { if (t >= c.t) on = i; });
+    $('lg-chaps').querySelectorAll('button').forEach((b, i) => b.classList.toggle('on', i === on));
+  });
+  $('lg-docx').addEventListener('click', e => lgFile('docx', e.currentTarget));
+  $('lg-pdf').addEventListener('click', e => lgFile('pdf', e.currentTarget));
+  $('lg-copy').addEventListener('click', () => {
+    const u = (MAN && MAN.legal.online) || (location.origin + location.pathname + '#legal');
+    const done = () => { $('lg-msg').textContent = B[L].lgCopied; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, () => { copyText(u); done(); }); else { copyText(u); done(); }
+  });
+  $('bd-go-legal').addEventListener('click', () => $('bd-legal').scrollIntoView({ block: 'start' }));
+  $('bd-legal-all').addEventListener('click', () => { history.replaceState(null, '', location.pathname + location.search + '#board'); lgHead(); $('board').scrollIntoView({ block: 'start' }); });
+  window.addEventListener('hashchange', () => { lgHead(); if (lgOn()) setTimeout(() => (MAN ? $('bd-legal') : $('board')).scrollIntoView({ block: 'start' }), 60); });
+  lgHead();
+  if (lgOn()) setTimeout(() => $('board').scrollIntoView({ block: 'start' }), 60);
 
   /* ---------- calculator ---------- */
   function rnd(x, d) {
