@@ -113,6 +113,14 @@ footer p{margin:0}
 .kpi .n{font-size:clamp(26px,3.3vw,34px);font-weight:800;color:var(--gold2);line-height:1.2}
 .kpi .n small{font-size:.48em;font-weight:700;color:var(--ink);margin-inline-start:6px;white-space:nowrap}
 .kpi .l{margin-top:6px;font-size:14px;color:var(--muted);font-weight:600;line-height:1.55}
+.pitch.compact{padding:18px clamp(18px,3vw,28px)}
+.notep .nk{grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.notep .nk[hidden]{display:none}
+.notep .nk .kpi{padding:10px 12px;border-radius:12px}
+.notep .nk .kpi .n{font-size:22px}
+.notep .nk .kpi .n small{display:block;margin:2px 0 0;font-size:12px}
+.notep .nk .kpi .l{font-size:12.5px;margin-top:4px;line-height:1.5}
+.viewer.full .notep .nk .kpi .n{font-size:24px}
 .decks{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:6px 0 16px}
 @media(min-width:860px){.decks{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:stretch}}
 .dg{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .2s,background .2s}
@@ -303,7 +311,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
           <button class="vbtn" type="button" id="bd-relock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-b="bdLock">إغلاق القسم</span></button>
         </div>
         <div id="bd-show">
-          <div class="pitch" id="bd-pitch"></div>
+          <div class="pitch compact" id="bd-pitch"></div>
           <div class="decks" id="bd-decks" role="group"></div>
           <div class="viewer" id="bd-viewer">
             <div class="slidecol">
@@ -338,8 +346,9 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
             <aside class="notep" id="bd-note" aria-live="polite">
               <span class="tag2" id="bd-cnt2"></span>
               <h3 id="bd-nh"></h3>
-              <h4 data-b="bdMean">المقصود من الشريحة</h4>
+              <h4 id="bd-mh" data-b="bdMean">المقصود من الشريحة</h4>
               <p id="bd-nm"></p>
+              <div class="kpis nk" id="bd-nk" hidden></div>
               <div class="why"><h4 data-b="bdWhy">الأهمية لمحفظة بنك الإسكندرية</h4><p id="bd-nv"></p></div>
               <p class="keys" data-b="bdKeys"></p>
             </aside>
@@ -515,6 +524,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPrev: 'الشريحة السابقة', bdNext: 'الشريحة التالية', bdFull: 'عرض بملء الشاشة', bdExit: 'خروج من ملء الشاشة',
       bdNotes: 'الشرح', bdLock: 'إغلاق القسم', bdTabShow: 'العرض', bdTabCalc: 'الحاسبة', bdDecks: 'اختر العرض',
       bdKeys: 'للتنقل استخدم الأسهم أو مفتاح المسافة، أو اسحب الشريحة على الموبايل.',
+      bdPitchH: 'رسالة العرض',
       grpMainTag: 'العرض الرئيسي', grpMain: 'منتجات مبادرة البنك المركزي المصري', grpMainSub: 'منتجات التمويل العقاري في بنك الإسكندرية ضمن المبادرة',
       grpSideTag: 'للاطلاع', grpSide: 'مبادرة الإسكان الوطنية · Piano Casa', grpSideSub: 'التجربة الإيطالية لمن يريد الاطلاع على السوق الخارجي',
       rqOpen: 'طلب تعديل على هذه الشريحة', rqText: 'التعديل المطلوب', rqPh: 'اكتب ما طلبه مجلس الإدارة على هذه الشريحة', rqBy: 'مقدم الطلب',
@@ -549,6 +559,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPrev: 'Previous slide', bdNext: 'Next slide', bdFull: 'Present full screen', bdExit: 'Exit full screen',
       bdNotes: 'Notes', bdLock: 'Lock section', bdTabShow: 'Presentation', bdTabCalc: 'Calculator', bdDecks: 'Choose a presentation',
       bdKeys: 'Use the arrow keys or the space bar, or swipe the slide on mobile.',
+      bdPitchH: 'Key message',
       grpMainTag: 'Main presentation', grpMain: 'Central Bank of Egypt Initiative Products', grpMainSub: 'AlexBank mortgage products under the initiative',
       grpSideTag: 'For reference', grpSide: 'National Housing Initiative · Piano Casa', grpSideSub: 'The Italian model, for a look at the international market',
       rqOpen: 'Request a change to this slide', rqText: 'Requested change', rqPh: 'Write what the Board asked to change on this slide', rqBy: 'Requested by',
@@ -583,6 +594,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPrev: 'Slide precedente', bdNext: 'Slide successiva', bdFull: 'Presenta a schermo intero', bdExit: 'Esci dallo schermo intero',
       bdNotes: 'Note', bdLock: 'Blocca la sezione', bdTabShow: 'Presentazione', bdTabCalc: 'Calcolatore', bdDecks: 'Scegli la presentazione',
       bdKeys: 'Usa le frecce o la barra spaziatrice, oppure scorri la slide sul telefono.',
+      bdPitchH: 'Messaggio chiave',
       grpMainTag: 'Presentazione principale', grpMain: "Prodotti dell'iniziativa della Banca Centrale d'Egitto", grpMainSub: "I mutui di AlexBank nell'ambito dell'iniziativa",
       grpSideTag: 'Approfondimento', grpSide: 'Iniziativa Nazionale per la Casa · Piano Casa', grpSideSub: 'Il modello italiano, per uno sguardo al mercato estero',
       rqOpen: 'Richiedi una modifica a questa slide', rqText: 'Modifica richiesta', rqPh: 'Scrivi cosa ha chiesto il Consiglio per questa slide', rqBy: 'Richiesto da',
@@ -700,7 +712,8 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     const it = MAN.intro[L], pc = D().set === 'pc';
     const kp = (pc ? it.pc_kpis : it.kpis).map(([n, u, l]) =>
       '<div class="kpi"><div class="n">' + ltr(n) + (u ? '<small>' + esc(u) + '</small>' : '') + '</div><div class="l">' + rich(l) + '</div></div>').join('');
-    $('bd-pitch').innerHTML = '<h3>' + rich(pc ? it.pc_title : it.title) + '</h3><p>' + rich(pc ? it.pc_sub : it.sub) + '</p><div class="kpis">' + kp + '</div>';
+    $('bd-pitch').innerHTML = '<h3>' + rich(pc ? it.pc_title : it.title) + '</h3>';
+    $('bd-nk').innerHTML = kp;
   }
   const ICO = {
     cbe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg>',
@@ -723,7 +736,14 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'deck'; b.lang = lg; b.textContent = LNAME[lg];
         b.setAttribute('aria-pressed', String(j === deck));
-        b.addEventListener('click', ev => { ev.stopPropagation(); if (j === deck) return; deck = j; idx = 0; renderPitch(); renderDecks(); loadDeck(); });
+        b.addEventListener('click', ev => {
+          ev.stopPropagation();
+          if (j === deck) return;
+          const keep = D().set === set ? idx : 0;
+          deck = j; idx = keep;
+          if (lg !== L) $('tab-' + lg).click(); else { renderPitch(); renderDecks(); }
+          loadDeck();
+        });
         dl.append(b);
       });
       card.addEventListener('click', () => { if (D().set === set) return; deck = pickDeck(set, L); idx = 0; renderPitch(); renderDecks(); loadDeck(); });
@@ -734,7 +754,12 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     const d = D(), n = d.slides.length, note = MAN.notes[d.set][L][idx];
     const c = B[L].bdSlide.replace('{i}', idx + 1).replace('{n}', n);
     $('bd-cnt').textContent = c; $('bd-cnt2').textContent = c;
-    $('bd-nh').innerHTML = rich(note[0]); $('bd-nm').innerHTML = rich(note[1]); $('bd-nv').innerHTML = rich(note[2]);
+    const first = idx === 0, it = MAN.intro[L], pcs = d.set === 'pc';
+    $('bd-nh').innerHTML = rich(note[0]);
+    $('bd-mh').textContent = first ? B[L].bdPitchH : B[L].bdMean;
+    $('bd-nm').innerHTML = rich(first ? (pcs ? it.pc_sub : it.sub) : note[1]);
+    $('bd-nk').hidden = !first;
+    $('bd-nv').innerHTML = rich(note[2]);
     $('bd-img').alt = note[0];
     $('bd-prev').disabled = idx === 0; $('bd-next').disabled = idx === n - 1;
     if (!$('bd-req-box').hidden) $('bd-req-ctx').textContent = d.name[L] + ' · ' + c + ' · ' + note[0];
