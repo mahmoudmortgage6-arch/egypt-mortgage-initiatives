@@ -158,6 +158,34 @@ body.noscroll{overflow:hidden}
 .viewer.full.nonotes{grid-template-columns:minmax(0,1fr)}
 .viewer.full.nonotes .notep{display:none}
 @media(max-width:900px){.viewer.full{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.viewer.full .notep{max-height:36vh}}
+.reqbox{margin-top:10px;padding:14px;border-radius:16px;background:var(--card);border:1px solid rgba(227,197,101,.45);display:grid;gap:8px}
+.reqbox[hidden]{display:none}
+.reqbox label{font-size:14px;font-weight:700;color:var(--muted)}
+.reqbox input,.reqbox textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0b2140;color:var(--ink);font:600 16px/1.6 "Cairo",sans-serif;resize:vertical}
+.reqctx{margin:0;font-weight:800;color:var(--gold2);font-size:14.5px;line-height:1.6}
+.reqact{display:flex;gap:8px;flex-wrap:wrap}
+.reqmsg{margin:0;font-weight:700;color:#a6eec0}
+.reqmsg:empty{display:none}
+.reqbtn[aria-expanded=true]{border-color:var(--gold);color:var(--gold2)}
+.viewer.full .reqbox{max-height:40vh;overflow:auto}
+.logw{margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
+.logw h3{margin:0;font-size:clamp(22px,3vw,28px);font-weight:800}
+.lgrid{display:grid;gap:10px;margin-top:6px}
+.li{padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.lh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.lh .rid{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.chip{padding:2px 10px;border-radius:999px;font-size:13px;font-weight:800}
+.chip.done{background:rgba(46,160,90,.18);color:#a6eec0}
+.chip.open{background:rgba(230,160,60,.18);color:#ffd9a8}
+.chip.local{background:rgba(120,160,220,.2);color:#c7dbf7}
+.lh .dt{color:var(--muted);font-size:13.5px;margin-inline-start:auto}
+.lc{margin-top:6px;color:var(--gold2);font-size:14px;font-weight:700}
+.lr{margin:6px 0 0;line-height:1.7}
+.ls{margin:6px 0 0;color:#a6eec0;font-size:15px;line-height:1.7}
+.lact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lact .vbtn{min-height:40px;font-size:14px;padding:4px 12px}
+.lempty{color:var(--muted)}
+@media(max-width:520px){.vbar .vb{width:100%}.vbar .vb .vbtn{flex:1}}
 .calc{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
 .calc h3{margin:0;font-size:clamp(22px,3vw,28px);font-weight:800}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:16px}
@@ -256,6 +284,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
           <div class="subnav">
             <button class="vbtn" type="button" id="bd-go-show" data-b="bdTabShow">العرض</button>
             <button class="vbtn" type="button" id="bd-go-calc" data-b="bdTabCalc">الحاسبة</button>
+            <button class="vbtn" type="button" id="bd-go-log" data-b="bdTabLog">السجل</button>
           </div>
           <button class="vbtn" type="button" id="bd-relock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-b="bdLock">إغلاق القسم</span></button>
         </div>
@@ -273,9 +302,23 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
               <div class="vbar">
                 <span class="cnt" id="bd-cnt"></span>
                 <div class="vb">
+                  <button class="vbtn reqbtn" type="button" id="bd-req-open" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span data-b="rqOpen">طلب تعديل على هذه الشريحة</span></button>
                   <button class="vbtn only-full" type="button" id="bd-notes" data-b="bdNotes">الشرح</button>
                   <button class="vbtn gold" type="button" id="bd-full"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span id="bd-full-t"></span></button>
                 </div>
+              </div>
+              <div class="reqbox" id="bd-req-box" hidden>
+                <p class="reqctx" id="bd-req-ctx"></p>
+                <label for="bd-req-tx" data-b="rqText">التعديل المطلوب</label>
+                <textarea id="bd-req-tx" rows="3"></textarea>
+                <label for="bd-req-by" data-b="rqBy">مقدم الطلب</label>
+                <input id="bd-req-by" type="text" autocomplete="name">
+                <div class="reqact">
+                  <button class="vbtn gold" type="button" id="bd-req-claude" data-b="rqClaude">تسجيل الطلب وفتح Claude للتنفيذ</button>
+                  <button class="vbtn" type="button" id="bd-req-wa" data-b="rqWa">إرسال عبر واتساب</button>
+                  <button class="vbtn" type="button" id="bd-req-copy" data-b="rqCopy">نسخ نص الطلب</button>
+                </div>
+                <p class="reqmsg" id="bd-req-msg" aria-live="polite"></p>
               </div>
             </div>
             <aside class="notep" id="bd-note" aria-live="polite">
@@ -288,6 +331,11 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
             </aside>
           </div>
           <div class="thumbs" id="bd-thumbs"></div>
+        </div>
+        <div class="logw" id="bd-logw">
+          <h3 data-b="logH">سجل التعديلات</h3>
+          <p class="lead" data-b="logLead"></p>
+          <div class="lgrid" id="bd-log"></div>
         </div>
         <div class="calc" id="bd-calc">
           <h3 data-b="calcH">حاسبة القسط الثابت والمتزايد</h3>
@@ -453,6 +501,12 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPrev: 'الشريحة السابقة', bdNext: 'الشريحة التالية', bdFull: 'عرض بملء الشاشة', bdExit: 'خروج من ملء الشاشة',
       bdNotes: 'الشرح', bdLock: 'إغلاق القسم', bdTabShow: 'العرض', bdTabCalc: 'الحاسبة', bdDecks: 'اختر العرض',
       bdKeys: 'للتنقل استخدم الأسهم أو مفتاح المسافة، أو اسحب الشريحة على الموبايل.',
+      rqOpen: 'طلب تعديل على هذه الشريحة', rqText: 'التعديل المطلوب', rqPh: 'اكتب ما طلبه مجلس الإدارة على هذه الشريحة', rqBy: 'مقدم الطلب',
+      rqClaude: 'تسجيل الطلب وفتح Claude للتنفيذ', rqWa: 'إرسال عبر واتساب', rqCopy: 'نسخ نص الطلب', rqEmpty: 'اكتب التعديل المطلوب أولاً',
+      rqDone: 'تم تسجيل الطلب {id} ونسخ نصه. الصقه في محادثة Claude التي فُتحت ليتم التنفيذ.', rqDoneWa: 'تم تسجيل الطلب {id}، اختر جهة الإرسال في واتساب.', rqCopied: 'تم تسجيل الطلب {id} ونسخ نصه.',
+      bdTabLog: 'السجل', logH: 'سجل التعديلات', logLead: 'كل طلب يُسجل برقم، وتتحول حالته إلى تم التنفيذ فور تحديث العرض.',
+      stDone: 'تم التنفيذ', stOpen: 'قيد التنفيذ', stLocal: 'مسجل على هذا الجهاز', logEmpty: 'لا توجد طلبات بعد.', logDel: 'حذف من هذا الجهاز', logCopy: 'نسخ', logAll: 'كل العروض',
+      tplTitle: 'طلب تعديل من مجلس الإدارة', tplId: 'رقم الطلب', tplDeck: 'العرض', tplRef: 'المرجع', tplBy: 'مقدم الطلب', tplReq: 'المطلوب', tplSite: 'الرابط',
       calcH: 'حاسبة القسط الثابت والمتزايد',
       calcLead: 'نفس معادلات ملف الحاسبة المعتمد: القسط الأول وأعلى قسط، وعبء الدين DBR ونسبة DSR، والحد الأقصى للتمويل، والملخص السنوي.',
       annualH: 'الملخص السنوي وعبء الدين المتوقع', schedT: 'عرض جدول الأقساط الشهري',
@@ -479,6 +533,12 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPrev: 'Previous slide', bdNext: 'Next slide', bdFull: 'Present full screen', bdExit: 'Exit full screen',
       bdNotes: 'Notes', bdLock: 'Lock section', bdTabShow: 'Presentation', bdTabCalc: 'Calculator', bdDecks: 'Choose a presentation',
       bdKeys: 'Use the arrow keys or the space bar, or swipe the slide on mobile.',
+      rqOpen: 'Request a change to this slide', rqText: 'Requested change', rqPh: 'Write what the Board asked to change on this slide', rqBy: 'Requested by',
+      rqClaude: 'Log the request and open Claude', rqWa: 'Send via WhatsApp', rqCopy: 'Copy request text', rqEmpty: 'Please write the requested change first',
+      rqDone: 'Request {id} is logged and copied. Paste it into the Claude chat that opened to have it done.', rqDoneWa: 'Request {id} is logged; choose who to send it to in WhatsApp.', rqCopied: 'Request {id} is logged and copied.',
+      bdTabLog: 'Log', logH: 'Change log', logLead: 'Every request gets a number, and its status turns to done as soon as the presentation is updated.',
+      stDone: 'Done', stOpen: 'In progress', stLocal: 'Logged on this device', logEmpty: 'No requests yet.', logDel: 'Remove from this device', logCopy: 'Copy', logAll: 'All presentations',
+      tplTitle: 'Board change request', tplId: 'Request no.', tplDeck: 'Presentation', tplRef: 'Reference', tplBy: 'Requested by', tplReq: 'Change', tplSite: 'Link',
       calcH: 'Fixed and step-up installment calculator',
       calcLead: 'The same formulas as the approved calculator file: first and highest installment, DBR and DSR, maximum financing and the annual summary.',
       annualH: 'Annual summary and expected DBR', schedT: 'Show the monthly installment schedule',
@@ -505,6 +565,12 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPrev: 'Slide precedente', bdNext: 'Slide successiva', bdFull: 'Presenta a schermo intero', bdExit: 'Esci dallo schermo intero',
       bdNotes: 'Note', bdLock: 'Blocca la sezione', bdTabShow: 'Presentazione', bdTabCalc: 'Calcolatore', bdDecks: 'Scegli la presentazione',
       bdKeys: 'Usa le frecce o la barra spaziatrice, oppure scorri la slide sul telefono.',
+      rqOpen: 'Richiedi una modifica a questa slide', rqText: 'Modifica richiesta', rqPh: 'Scrivi cosa ha chiesto il Consiglio per questa slide', rqBy: 'Richiesto da',
+      rqClaude: 'Registra la richiesta e apri Claude', rqWa: 'Invia con WhatsApp', rqCopy: 'Copia il testo', rqEmpty: 'Scrivi prima la modifica richiesta',
+      rqDone: 'Richiesta {id} registrata e copiata. Incollala nella chat di Claude appena aperta per l\'esecuzione.', rqDoneWa: 'Richiesta {id} registrata; scegli a chi inviarla in WhatsApp.', rqCopied: 'Richiesta {id} registrata e copiata.',
+      bdTabLog: 'Registro', logH: 'Registro delle modifiche', logLead: 'Ogni richiesta ha un numero e il suo stato diventa completata non appena la presentazione viene aggiornata.',
+      stDone: 'Completata', stOpen: 'In corso', stLocal: 'Registrata su questo dispositivo', logEmpty: 'Nessuna richiesta.', logDel: 'Rimuovi da questo dispositivo', logCopy: 'Copia', logAll: 'Tutte le presentazioni',
+      tplTitle: 'Richiesta di modifica del Consiglio', tplId: 'Richiesta n.', tplDeck: 'Presentazione', tplRef: 'Riferimento', tplBy: 'Richiesto da', tplReq: 'Modifica', tplSite: 'Link',
       calcH: 'Calcolatore di rata fissa e crescente',
       calcLead: 'Le stesse formule del file approvato: prima rata e rata più alta, DBR e DSR, finanziamento massimo e riepilogo annuale.',
       annualH: 'Riepilogo annuale e DBR atteso', schedT: 'Mostra il piano di ammortamento mensile',
@@ -560,7 +626,8 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     $('bd-next').setAttribute('aria-label', t.bdNext);
     $('bd-decks').setAttribute('aria-label', t.bdDecks);
         fullLabel();
-    if (MAN) { renderPitch(); renderDecks(); renderNote(); }
+    $('bd-req-tx').placeholder = t.rqPh;
+    if (MAN) { renderPitch(); renderDecks(); renderNote(); renderLog(); }
     calcLabels(); calcRun();
   }
 
@@ -589,7 +656,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     document.querySelector('#bd-link .shackle').setAttribute('d', 'M8 11V7a4 4 0 0 1 7.6-1.6');
     const pref = L === 'ar' ? 'cbe_ar12' : 'cbe_en10';
     deck = Math.max(0, MAN.decks.findIndex(d => d.id === pref)); idx = 0;
-    renderPitch(); renderDecks(); loadDeck();
+    renderPitch(); renderDecks(); loadDeck(); renderLog();
   }
   function lock() {
     setFull(false);
@@ -598,6 +665,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     cache.clear(); KEY = null; MAN = null;
     $('bd-img').removeAttribute('src'); $('bd-thumbs').innerHTML = ''; $('bd-pitch').innerHTML = ''; $('bd-decks').innerHTML = '';
     $('bd-app').hidden = true; $('bd-lock').hidden = false; msg('');
+    $('bd-req-box').hidden = true; $('bd-req-open').setAttribute('aria-expanded', 'false'); $('bd-req-msg').textContent = ''; $('bd-log').innerHTML = '';
     document.querySelector('#bd-link .shackle').setAttribute('d', 'M8 11V7a4 4 0 0 1 8 0v4');
     $('board').scrollIntoView({ block: 'start' });
   }
@@ -605,6 +673,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
   $('bd-link').addEventListener('click', () => { $('board').scrollIntoView({ block: 'start' }); if (!MAN) setTimeout(() => $('bd-pw').focus({ preventScroll: true }), 350); });
   $('bd-go-show').addEventListener('click', () => $('bd-show').scrollIntoView({ block: 'start' }));
   $('bd-go-calc').addEventListener('click', () => $('bd-calc').scrollIntoView({ block: 'start' }));
+  $('bd-go-log').addEventListener('click', () => $('bd-logw').scrollIntoView({ block: 'start' }));
 
   /* ---------- pitch, decks, notes ---------- */
   const D = () => MAN.decks[deck];
@@ -631,6 +700,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     $('bd-nh').innerHTML = rich(note[0]); $('bd-nm').innerHTML = rich(note[1]); $('bd-nv').innerHTML = rich(note[2]);
     $('bd-img').alt = note[0];
     $('bd-prev').disabled = idx === 0; $('bd-next').disabled = idx === n - 1;
+    if (!$('bd-req-box').hidden) $('bd-req-ctx').textContent = d.name[L] + ' · ' + c + ' · ' + note[0];
   }
   function loadDeck() {
     const d = D(), tok = ++thumbTok, box = $('bd-thumbs');
@@ -724,6 +794,88 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty; tx = null;
     if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) go(dx < 0 ? 1 : -1);
   }, { passive: true });
+
+  /* ---------- edit requests and change log ---------- */
+  const RKEY = 'bd_requests_v1';
+  const loadReq = () => { try { return JSON.parse(localStorage.getItem(RKEY) || '[]'); } catch (e) { return []; } };
+  const saveReq = a => { try { localStorage.setItem(RKEY, JSON.stringify(a)); } catch (e) {} };
+  const pad = n => String(n).padStart(2, '0');
+  const ymd = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const rmsg = (s, id) => { $('bd-req-msg').innerHTML = esc(s || '').replace('{id}', '<span dir="ltr">' + esc(id || '') + '</span>'); };
+  const deckName = id => { const d = MAN.decks.find(x => x.id === id); return d ? d.name[L] : id; };
+  function newReq() {
+    const d = D(), now = new Date();
+    return { id: 'BR-' + String(now.getFullYear()).slice(2) + pad(now.getMonth() + 1) + pad(now.getDate()) + '-' + pad(now.getHours()) + pad(now.getMinutes()) + pad(now.getSeconds()) + '-' + (idx + 1),
+      ts: now.getTime(), deck: d.id, slide: idx + 1, n: d.slides.length, title: MAN.notes[d.set][L][idx][0],
+      by: $('bd-req-by').value.trim(), text: $('bd-req-tx').value.trim(), lang: L };
+  }
+  function reqText(r) {
+    const t = B[r.lang] || B[L];
+    return [t.tplTitle, t.tplId + ': ' + r.id, t.tplDeck + ': ' + deckName(r.deck),
+      t.bdSlide.replace('{i}', r.slide).replace('{n}', r.n) + ': ' + r.title, t.tplRef + ': ' + r.deck + '/' + r.slide,
+      r.by ? t.tplBy + ': ' + r.by : '', t.tplReq + ': ' + r.text, t.tplSite + ': ' + MAN.edit.site].filter(Boolean).join('\n');
+  }
+  function copyText(s) {
+    let ok = false;
+    try {
+      const ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0'; document.body.append(ta);
+      ta.select(); ta.setSelectionRange(0, s.length); ok = document.execCommand('copy'); ta.remove();
+    } catch (e) {}
+    try { if (!ok && navigator.clipboard) navigator.clipboard.writeText(s).catch(() => {}); } catch (e) {}
+    return ok;
+  }
+  function submitReq(mode) {
+    if (!MAN) return;
+    const r = newReq();
+    if (!r.text) { rmsg(B[L].rqEmpty); $('bd-req-tx').focus(); return; }
+    const all = loadReq();
+    if (all.some(x => x.id === r.id)) r.id += '-' + (all.filter(x => x.id.startsWith(r.id)).length + 1);
+    all.unshift(r); saveReq(all);
+    const s = reqText(r);
+    if (mode === 'claude') { copyText(s); window.open(MAN.edit.url, '_blank', 'noopener'); rmsg(B[L].rqDone, r.id); }
+    else if (mode === 'wa') { window.open('https://wa.me/?text=' + encodeURIComponent(s), '_blank', 'noopener'); rmsg(B[L].rqDoneWa, r.id); }
+    else { copyText(s); rmsg(B[L].rqCopied, r.id); }
+    $('bd-req-tx').value = '';
+    renderLog();
+  }
+  $('bd-req-open').addEventListener('click', () => {
+    const box = $('bd-req-box'), open = box.hidden;
+    box.hidden = !open; $('bd-req-open').setAttribute('aria-expanded', String(open)); rmsg('');
+    if (open && MAN) { renderNote(); $('bd-req-tx').focus({ preventScroll: true }); box.scrollIntoView({ block: 'nearest' }); }
+  });
+  $('bd-req-claude').addEventListener('click', () => submitReq('claude'));
+  $('bd-req-wa').addEventListener('click', () => submitReq('wa'));
+  $('bd-req-copy').addEventListener('click', () => submitReq('copy'));
+  function renderLog() {
+    const box = $('bd-log');
+    if (!MAN) { box.innerHTML = ''; return; }
+    const t = B[L], pub = MAN.log || [], loc = loadReq();
+    const txt = v => typeof v === 'string' ? v : (v ? (v[L] || v.en || '') : '');
+    const where = (dk, sl, n) => dk ? deckName(dk) + (sl ? ' · ' + t.bdSlide.replace('{i}', sl).replace('{n}', n || (MAN.decks.find(x => x.id === dk) || { slides: [] }).slides.length) : '') : t.logAll;
+    const items = loc.map(r => {
+      const p = pub.find(x => x.id === r.id);
+      return { id: r.id, date: ymd(new Date(r.ts)), st: p ? p.status : 'local', where: where(r.deck, r.slide, r.n), req: r.text, by: r.by, res: p ? txt(p.res) : '', local: r };
+    }).concat(pub.filter(p => !loc.some(r => r.id === p.id)).map(p => ({ id: p.id, date: p.date, st: p.status, where: where(p.deck, p.slide), req: txt(p.req), by: p.by || '', res: txt(p.res) })));
+    items.sort((a, b) => (a.st === 'done') - (b.st === 'done') || (b.date > a.date ? 1 : b.date < a.date ? -1 : (b.id > a.id ? 1 : -1)));
+    if (!items.length) { box.innerHTML = '<p class="lempty">' + esc(t.logEmpty) + '</p>'; return; }
+    box.innerHTML = '';
+    items.forEach(it => {
+      const el = document.createElement('div'); el.className = 'li';
+      const st = it.st === 'done' ? ['done', t.stDone] : it.st === 'open' ? ['open', t.stOpen] : ['local', t.stLocal];
+      el.innerHTML = '<div class="lh"><span class="rid" dir="ltr">' + esc(it.id) + '</span><span class="chip ' + st[0] + '">' + esc(st[1]) + '</span><span class="dt" dir="ltr">' + esc(it.date) + '</span></div>' +
+        '<div class="lc">' + rich(it.where) + (it.by ? ' · <bdi>' + esc(it.by) + '</bdi>' : '') + '</div><p class="lr" dir="auto">' + rich(it.req) + '</p>' + (it.res ? '<p class="ls">' + rich(it.res) + '</p>' : '');
+      if (it.local && it.st !== 'done') {
+        const act = document.createElement('div'); act.className = 'lact';
+        const cp = document.createElement('button'); cp.type = 'button'; cp.className = 'vbtn'; cp.textContent = t.logCopy;
+        cp.addEventListener('click', () => { copyText(reqText(it.local)); cp.textContent = '✓'; setTimeout(() => { cp.textContent = t.logCopy; }, 1500); });
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'vbtn'; del.textContent = t.logDel;
+        del.addEventListener('click', () => { saveReq(loadReq().filter(x => x.id !== it.id)); renderLog(); });
+        act.append(cp, del); el.append(act);
+      }
+      box.append(el);
+    });
+  }
 
   /* ---------- calculator ---------- */
   function rnd(x, d) {
@@ -824,7 +976,15 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
         '</td><td>' + ltr(money(w.it)) + '</td><td>' + ltr(money(w.pr)) + '</td><td>' + ltr(money(w.e)) + '</td></tr>').join('') + '</tbody>';
   }
 
-  document.addEventListener('pagelang', e => { if (B[e.detail]) { L = e.detail; applyB(); } });
+  document.addEventListener('pagelang', e => {
+    if (!B[e.detail]) return;
+    L = e.detail;
+    if (MAN && D().set === 'pc' && D().lang !== L) {
+      const j = MAN.decks.findIndex(d => d.set === 'pc' && d.lang === L);
+      if (j >= 0) { const keep = idx; deck = j; idx = keep; applyB(); loadDeck(); return; }
+    }
+    applyB();
+  });
   applyB();
   if (location.hash === '#board') setTimeout(() => $('board').scrollIntoView({ block: 'start' }), 60);
 }
