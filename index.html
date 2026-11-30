@@ -336,8 +336,8 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
                 <label for="bd-req-by" data-b="rqBy">مقدم الطلب</label>
                 <input id="bd-req-by" type="text" autocomplete="name">
                 <div class="reqact">
-                  <button class="vbtn gold" type="button" id="bd-req-claude" data-b="rqClaude">تسجيل الطلب وفتح Claude للتنفيذ</button>
-                  <button class="vbtn" type="button" id="bd-req-wa" data-b="rqWa">إرسال عبر واتساب</button>
+                  <button class="vbtn gold" type="button" id="bd-req-wa" data-b="rqWa">إرسال الطلب عبر واتساب</button>
+                  <button class="vbtn" type="button" id="bd-req-claude" data-b="rqClaude">تسجيل الطلب وفتح Claude للتنفيذ</button>
                   <button class="vbtn" type="button" id="bd-req-copy" data-b="rqCopy">نسخ نص الطلب</button>
                 </div>
                 <p class="reqmsg" id="bd-req-msg" aria-live="polite"></p>
@@ -528,8 +528,8 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       grpMainTag: 'العرض الرئيسي', grpMain: 'منتجات مبادرة البنك المركزي المصري', grpMainSub: 'منتجات التمويل العقاري في بنك الإسكندرية ضمن المبادرة',
       grpSideTag: 'للاطلاع', grpSide: 'مبادرة الإسكان الوطنية · Piano Casa', grpSideSub: 'التجربة الإيطالية لمن يريد الاطلاع على السوق الخارجي',
       rqOpen: 'طلب تعديل على هذه الشريحة', rqText: 'التعديل المطلوب', rqPh: 'اكتب ما طلبه مجلس الإدارة على هذه الشريحة', rqBy: 'مقدم الطلب',
-      rqClaude: 'تسجيل الطلب وفتح Claude للتنفيذ', rqWa: 'إرسال عبر واتساب', rqCopy: 'نسخ نص الطلب', rqEmpty: 'اكتب التعديل المطلوب أولاً',
-      rqDone: 'تم تسجيل الطلب {id} ونسخ نصه. الصقه في محادثة Claude التي فُتحت ليتم التنفيذ.', rqDoneWa: 'تم تسجيل الطلب {id}، اختر جهة الإرسال في واتساب.', rqCopied: 'تم تسجيل الطلب {id} ونسخ نصه.',
+      rqClaude: 'تسجيل الطلب وفتح Claude للتنفيذ', rqWa: 'إرسال الطلب عبر واتساب', rqCopy: 'نسخ نص الطلب', rqEmpty: 'اكتب التعديل المطلوب أولاً',
+      rqDone: 'تم تسجيل الطلب {id} ونسخ نصه. الصقه في محادثة Claude التي فُتحت ليتم التنفيذ.', rqDoneWa: 'تم تسجيل الطلب {id} وفُتح واتساب برسالة جاهزة برقم الشريحة، اضغط إرسال.', rqCopied: 'تم تسجيل الطلب {id} ونسخ نصه.',
       bdTabLog: 'السجل', logH: 'سجل التعديلات', logLead: 'كل طلب يُسجل برقم، وتتحول حالته إلى تم التنفيذ فور تحديث العرض.',
       stDone: 'تم التنفيذ', stOpen: 'قيد التنفيذ', stLocal: 'مسجل على هذا الجهاز', logEmpty: 'لا توجد طلبات بعد.', logDel: 'حذف من هذا الجهاز', logCopy: 'نسخ', logAll: 'كل العروض',
       tplTitle: 'طلب تعديل من مجلس الإدارة', tplId: 'رقم الطلب', tplDeck: 'العرض', tplRef: 'المرجع', tplBy: 'مقدم الطلب', tplReq: 'المطلوب', tplSite: 'الرابط',
@@ -563,8 +563,8 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       grpMainTag: 'Main presentation', grpMain: 'Central Bank of Egypt Initiative Products', grpMainSub: 'AlexBank mortgage products under the initiative',
       grpSideTag: 'For reference', grpSide: 'National Housing Initiative · Piano Casa', grpSideSub: 'The Italian model, for a look at the international market',
       rqOpen: 'Request a change to this slide', rqText: 'Requested change', rqPh: 'Write what the Board asked to change on this slide', rqBy: 'Requested by',
-      rqClaude: 'Log the request and open Claude', rqWa: 'Send via WhatsApp', rqCopy: 'Copy request text', rqEmpty: 'Please write the requested change first',
-      rqDone: 'Request {id} is logged and copied. Paste it into the Claude chat that opened to have it done.', rqDoneWa: 'Request {id} is logged; choose who to send it to in WhatsApp.', rqCopied: 'Request {id} is logged and copied.',
+      rqClaude: 'Log the request and open Claude', rqWa: 'Send request via WhatsApp', rqCopy: 'Copy request text', rqEmpty: 'Please write the requested change first',
+      rqDone: 'Request {id} is logged and copied. Paste it into the Claude chat that opened to have it done.', rqDoneWa: 'Request {id} is logged and WhatsApp is open with the message ready, slide number included. Tap send.', rqCopied: 'Request {id} is logged and copied.',
       bdTabLog: 'Log', logH: 'Change log', logLead: 'Every request gets a number, and its status turns to done as soon as the presentation is updated.',
       stDone: 'Done', stOpen: 'In progress', stLocal: 'Logged on this device', logEmpty: 'No requests yet.', logDel: 'Remove from this device', logCopy: 'Copy', logAll: 'All presentations',
       tplTitle: 'Board change request', tplId: 'Request no.', tplDeck: 'Presentation', tplRef: 'Reference', tplBy: 'Requested by', tplReq: 'Change', tplSite: 'Link',
@@ -598,8 +598,8 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       grpMainTag: 'Presentazione principale', grpMain: "Prodotti dell'iniziativa della Banca Centrale d'Egitto", grpMainSub: "I mutui di AlexBank nell'ambito dell'iniziativa",
       grpSideTag: 'Approfondimento', grpSide: 'Iniziativa Nazionale per la Casa · Piano Casa', grpSideSub: 'Il modello italiano, per uno sguardo al mercato estero',
       rqOpen: 'Richiedi una modifica a questa slide', rqText: 'Modifica richiesta', rqPh: 'Scrivi cosa ha chiesto il Consiglio per questa slide', rqBy: 'Richiesto da',
-      rqClaude: 'Registra la richiesta e apri Claude', rqWa: 'Invia con WhatsApp', rqCopy: 'Copia il testo', rqEmpty: 'Scrivi prima la modifica richiesta',
-      rqDone: 'Richiesta {id} registrata e copiata. Incollala nella chat di Claude appena aperta per l\'esecuzione.', rqDoneWa: 'Richiesta {id} registrata; scegli a chi inviarla in WhatsApp.', rqCopied: 'Richiesta {id} registrata e copiata.',
+      rqClaude: 'Registra la richiesta e apri Claude', rqWa: 'Invia la richiesta con WhatsApp', rqCopy: 'Copia il testo', rqEmpty: 'Scrivi prima la modifica richiesta',
+      rqDone: 'Richiesta {id} registrata e copiata. Incollala nella chat di Claude appena aperta per l\'esecuzione.', rqDoneWa: 'Richiesta {id} registrata; WhatsApp è aperto con il messaggio pronto e il numero della slide. Premi invia.', rqCopied: 'Richiesta {id} registrata e copiata.',
       bdTabLog: 'Registro', logH: 'Registro delle modifiche', logLead: 'Ogni richiesta ha un numero e il suo stato diventa completata non appena la presentazione viene aggiornata.',
       stDone: 'Completata', stOpen: 'In corso', stLocal: 'Registrata su questo dispositivo', logEmpty: 'Nessuna richiesta.', logDel: 'Rimuovi da questo dispositivo', logCopy: 'Copia', logAll: 'Tutte le presentazioni',
       tplTitle: 'Richiesta di modifica del Consiglio', tplId: 'Richiesta n.', tplDeck: 'Presentazione', tplRef: 'Riferimento', tplBy: 'Richiesto da', tplReq: 'Modifica', tplSite: 'Link',
@@ -871,11 +871,11 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       ts: now.getTime(), deck: d.id, slide: idx + 1, n: d.slides.length, title: MAN.notes[d.set][L][idx][0],
       by: $('bd-req-by').value.trim(), text: $('bd-req-tx').value.trim(), lang: L };
   }
-  function reqText(r) {
-    const t = B[r.lang] || B[L];
-    return [t.tplTitle, t.tplId + ': ' + r.id, t.tplDeck + ': ' + deckName(r.deck),
-      t.bdSlide.replace('{i}', r.slide).replace('{n}', r.n) + ': ' + r.title, t.tplRef + ': ' + r.deck + '/' + r.slide,
-      r.by ? t.tplBy + ': ' + r.by : '', t.tplReq + ': ' + r.text, t.tplSite + ': ' + MAN.edit.site].filter(Boolean).join('\n');
+  function reqText(r, wa) {
+    const t = B[r.lang] || B[L], st = s => wa ? '*' + s + '*' : s;
+    return [st(t.tplTitle), st(t.bdSlide.replace('{i}', r.slide).replace('{n}', r.n)) + ': ' + r.title,
+      t.tplDeck + ': ' + deckName(r.deck), t.tplReq + ': ' + r.text, r.by ? t.tplBy + ': ' + r.by : '',
+      t.tplId + ': ' + r.id, t.tplRef + ': ' + r.deck + '/' + r.slide, t.tplSite + ': ' + MAN.edit.site].filter(Boolean).join('\n');
   }
   function copyText(s) {
     let ok = false;
@@ -894,9 +894,9 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
     const all = loadReq();
     if (all.some(x => x.id === r.id)) r.id += '-' + (all.filter(x => x.id.startsWith(r.id)).length + 1);
     all.unshift(r); saveReq(all);
-    const s = reqText(r);
+    const s = reqText(r, mode === 'wa');
     if (mode === 'claude') { copyText(s); window.open(MAN.edit.url, '_blank', 'noopener'); rmsg(B[L].rqDone, r.id); }
-    else if (mode === 'wa') { window.open('https://wa.me/?text=' + encodeURIComponent(s), '_blank', 'noopener'); rmsg(B[L].rqDoneWa, r.id); }
+    else if (mode === 'wa') { window.open('https://wa.me/' + ((MAN.edit && MAN.edit.wa) || '') + '?text=' + encodeURIComponent(s), '_blank', 'noopener'); rmsg(B[L].rqDoneWa, r.id); }
     else { copyText(s); rmsg(B[L].rqCopied, r.id); }
     $('bd-req-tx').value = '';
     renderLog();
