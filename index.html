@@ -113,9 +113,23 @@ footer p{margin:0}
 .kpi .n{font-size:clamp(26px,3.3vw,34px);font-weight:800;color:var(--gold2);line-height:1.2}
 .kpi .n small{font-size:.48em;font-weight:700;color:var(--ink);margin-inline-start:6px;white-space:nowrap}
 .kpi .l{margin-top:6px;font-size:14px;color:var(--muted);font-weight:600;line-height:1.55}
-.decks{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
-.deck{min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14.5px/1.45 "Cairo",sans-serif;cursor:pointer;text-align:start}
-.deck[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#0a1a30}
+.decks{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:6px 0 16px}
+@media(min-width:860px){.decks{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);align-items:stretch}}
+.dg{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .2s,background .2s}
+.dg.on{border-color:var(--gold);background:linear-gradient(135deg,#173a66,#10284a)}
+.dg .ico{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(201,162,39,.16);color:var(--gold2)}
+.dg .ico svg{width:30px;height:30px}
+.dg.side{padding:12px 14px;opacity:.92}
+.dg.side .ico{width:44px;height:44px;border-radius:13px;background:rgba(120,160,220,.16);color:#c7dbf7}
+.dg.side .ico svg{width:24px;height:24px}
+.dg .tt{font-weight:800;font-size:clamp(17px,2.2vw,21px);line-height:1.4}
+.dg.side .tt{font-size:16px}
+.dg .st{margin-top:2px;color:var(--muted);font-size:14px;font-weight:600;line-height:1.55}
+.dg .tag3{display:inline-block;margin-bottom:4px;padding:1px 10px;border-radius:999px;background:rgba(201,162,39,.18);color:var(--gold2);font-size:12.5px;font-weight:800}
+.dg.side .tag3{background:rgba(120,160,220,.18);color:#c7dbf7}
+.dg .dl{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.deck{min-height:40px;padding:4px 14px;border-radius:10px;border:1px solid var(--line);background:#0b2140;color:var(--ink);font:700 14.5px "Cairo",sans-serif;cursor:pointer}
+.deck[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#0a1a30}
 .viewer{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 @media(min-width:1000px){.viewer{grid-template-columns:minmax(0,1fr) 370px}}
 .slidecol{display:flex;flex-direction:column;min-width:0}
@@ -185,7 +199,7 @@ body.noscroll{overflow:hidden}
 .lact{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .lact .vbtn{min-height:40px;font-size:14px;padding:4px 12px}
 .lempty{color:var(--muted)}
-@media(max-width:520px){.vbar .vb{width:100%}.vbar .vb .vbtn{flex:1}}
+@media(max-width:520px){.vbar .vb{width:100%}.vbar .vb .vbtn{flex:1 1 100%;white-space:normal;text-align:center}}
 .calc{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
 .calc h3{margin:0;font-size:clamp(22px,3vw,28px);font-weight:800}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:16px}
@@ -290,7 +304,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
         </div>
         <div id="bd-show">
           <div class="pitch" id="bd-pitch"></div>
-          <div class="decks" role="tablist" id="bd-decks"></div>
+          <div class="decks" id="bd-decks" role="group"></div>
           <div class="viewer" id="bd-viewer">
             <div class="slidecol">
               <div class="slide" id="bd-stage">
@@ -501,6 +515,8 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPrev: 'الشريحة السابقة', bdNext: 'الشريحة التالية', bdFull: 'عرض بملء الشاشة', bdExit: 'خروج من ملء الشاشة',
       bdNotes: 'الشرح', bdLock: 'إغلاق القسم', bdTabShow: 'العرض', bdTabCalc: 'الحاسبة', bdDecks: 'اختر العرض',
       bdKeys: 'للتنقل استخدم الأسهم أو مفتاح المسافة، أو اسحب الشريحة على الموبايل.',
+      grpMainTag: 'العرض الرئيسي', grpMain: 'منتجات مبادرة البنك المركزي المصري', grpMainSub: 'منتجات التمويل العقاري في بنك الإسكندرية ضمن المبادرة',
+      grpSideTag: 'للاطلاع', grpSide: 'مبادرة الإسكان الوطنية · Piano Casa', grpSideSub: 'التجربة الإيطالية لمن يريد الاطلاع على السوق الخارجي',
       rqOpen: 'طلب تعديل على هذه الشريحة', rqText: 'التعديل المطلوب', rqPh: 'اكتب ما طلبه مجلس الإدارة على هذه الشريحة', rqBy: 'مقدم الطلب',
       rqClaude: 'تسجيل الطلب وفتح Claude للتنفيذ', rqWa: 'إرسال عبر واتساب', rqCopy: 'نسخ نص الطلب', rqEmpty: 'اكتب التعديل المطلوب أولاً',
       rqDone: 'تم تسجيل الطلب {id} ونسخ نصه. الصقه في محادثة Claude التي فُتحت ليتم التنفيذ.', rqDoneWa: 'تم تسجيل الطلب {id}، اختر جهة الإرسال في واتساب.', rqCopied: 'تم تسجيل الطلب {id} ونسخ نصه.',
@@ -533,6 +549,8 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPrev: 'Previous slide', bdNext: 'Next slide', bdFull: 'Present full screen', bdExit: 'Exit full screen',
       bdNotes: 'Notes', bdLock: 'Lock section', bdTabShow: 'Presentation', bdTabCalc: 'Calculator', bdDecks: 'Choose a presentation',
       bdKeys: 'Use the arrow keys or the space bar, or swipe the slide on mobile.',
+      grpMainTag: 'Main presentation', grpMain: 'Central Bank of Egypt Initiative Products', grpMainSub: 'AlexBank mortgage products under the initiative',
+      grpSideTag: 'For reference', grpSide: 'National Housing Initiative · Piano Casa', grpSideSub: 'The Italian model, for a look at the international market',
       rqOpen: 'Request a change to this slide', rqText: 'Requested change', rqPh: 'Write what the Board asked to change on this slide', rqBy: 'Requested by',
       rqClaude: 'Log the request and open Claude', rqWa: 'Send via WhatsApp', rqCopy: 'Copy request text', rqEmpty: 'Please write the requested change first',
       rqDone: 'Request {id} is logged and copied. Paste it into the Claude chat that opened to have it done.', rqDoneWa: 'Request {id} is logged; choose who to send it to in WhatsApp.', rqCopied: 'Request {id} is logged and copied.',
@@ -565,6 +583,8 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       bdPrev: 'Slide precedente', bdNext: 'Slide successiva', bdFull: 'Presenta a schermo intero', bdExit: 'Esci dallo schermo intero',
       bdNotes: 'Note', bdLock: 'Blocca la sezione', bdTabShow: 'Presentazione', bdTabCalc: 'Calcolatore', bdDecks: 'Scegli la presentazione',
       bdKeys: 'Usa le frecce o la barra spaziatrice, oppure scorri la slide sul telefono.',
+      grpMainTag: 'Presentazione principale', grpMain: "Prodotti dell'iniziativa della Banca Centrale d'Egitto", grpMainSub: "I mutui di AlexBank nell'ambito dell'iniziativa",
+      grpSideTag: 'Approfondimento', grpSide: 'Iniziativa Nazionale per la Casa · Piano Casa', grpSideSub: 'Il modello italiano, per uno sguardo al mercato estero',
       rqOpen: 'Richiedi una modifica a questa slide', rqText: 'Modifica richiesta', rqPh: 'Scrivi cosa ha chiesto il Consiglio per questa slide', rqBy: 'Richiesto da',
       rqClaude: 'Registra la richiesta e apri Claude', rqWa: 'Invia con WhatsApp', rqCopy: 'Copia il testo', rqEmpty: 'Scrivi prima la modifica richiesta',
       rqDone: 'Richiesta {id} registrata e copiata. Incollala nella chat di Claude appena aperta per l\'esecuzione.', rqDoneWa: 'Richiesta {id} registrata; scegli a chi inviarla in WhatsApp.', rqCopied: 'Richiesta {id} registrata e copiata.',
@@ -654,8 +674,7 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
   function openApp() {
     $('bd-lock').hidden = true; $('bd-app').hidden = false;
     document.querySelector('#bd-link .shackle').setAttribute('d', 'M8 11V7a4 4 0 0 1 7.6-1.6');
-    const pref = L === 'ar' ? 'cbe_ar12' : 'cbe_en10';
-    deck = Math.max(0, MAN.decks.findIndex(d => d.id === pref)); idx = 0;
+    deck = Math.max(0, pickDeck('cbe', L)); idx = 0;
     renderPitch(); renderDecks(); loadDeck(); renderLog();
   }
   function lock() {
@@ -683,14 +702,32 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
       '<div class="kpi"><div class="n">' + ltr(n) + (u ? '<small>' + esc(u) + '</small>' : '') + '</div><div class="l">' + rich(l) + '</div></div>').join('');
     $('bd-pitch').innerHTML = '<h3>' + rich(pc ? it.pc_title : it.title) + '</h3><p>' + rich(pc ? it.pc_sub : it.sub) + '</p><div class="kpis">' + kp + '</div>';
   }
+  const ICO = {
+    cbe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg>',
+    pc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg>' };
+  const LNAME = { ar: 'العربية', en: 'English', it: 'Italiano' };
+  function pickDeck(set, lang) {
+    const j = MAN.decks.findIndex(d => d.set === set && d.lang === lang);
+    return j >= 0 ? j : MAN.decks.findIndex(d => d.set === set);
+  }
   function renderDecks() {
-    const box = $('bd-decks'); box.innerHTML = '';
-    MAN.decks.forEach((d, i) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'deck'; b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', String(i === deck)); b.textContent = d.name[L];
-      b.addEventListener('click', () => { if (i === deck) return; deck = i; idx = 0; renderPitch(); renderDecks(); loadDeck(); });
-      box.append(b);
+    const box = $('bd-decks'), t = B[L]; box.innerHTML = '';
+    [['cbe', 'main', t.grpMain, t.grpMainSub, t.grpMainTag], ['pc', 'side', t.grpSide, t.grpSideSub, t.grpSideTag]].forEach(([set, cls, tt, st, tag]) => {
+      const card = document.createElement('div');
+      card.className = 'dg ' + cls + (D().set === set ? ' on' : '');
+      card.innerHTML = '<div class="ico">' + ICO[set] + '</div><div><span class="tag3">' + esc(tag) + '</span><div class="tt">' + esc(tt) + '</div><div class="st">' + esc(st) + '</div><div class="dl"></div></div>';
+      const dl = card.querySelector('.dl');
+      ['ar', 'en', 'it'].forEach(lg => {
+        const j = MAN.decks.findIndex(d => d.set === set && d.lang === lg);
+        if (j < 0) return;
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'deck'; b.lang = lg; b.textContent = LNAME[lg];
+        b.setAttribute('aria-pressed', String(j === deck));
+        b.addEventListener('click', ev => { ev.stopPropagation(); if (j === deck) return; deck = j; idx = 0; renderPitch(); renderDecks(); loadDeck(); });
+        dl.append(b);
+      });
+      card.addEventListener('click', () => { if (D().set === set) return; deck = pickDeck(set, L); idx = 0; renderPitch(); renderDecks(); loadDeck(); });
+      box.append(card);
     });
   }
   function renderNote() {
@@ -979,8 +1016,8 @@ details.sched summary{cursor:pointer;font-weight:800;color:var(--gold2);padding:
   document.addEventListener('pagelang', e => {
     if (!B[e.detail]) return;
     L = e.detail;
-    if (MAN && D().set === 'pc' && D().lang !== L) {
-      const j = MAN.decks.findIndex(d => d.set === 'pc' && d.lang === L);
+    if (MAN && D().lang !== L) {
+      const j = MAN.decks.findIndex(d => d.set === D().set && d.lang === L);
       if (j >= 0) { const keep = idx; deck = j; idx = keep; applyB(); loadDeck(); return; }
     }
     applyB();
